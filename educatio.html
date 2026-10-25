@@ -281,6 +281,56 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
 .erreurs li { display: flex; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: var(--red-soft); border-radius: 12px; }
 .stats { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
 
+/* Matières : conjugaison ou tables de multiplication */
+.matieres { justify-self: start; }
+.porte-fermee .matieres { display: none; }
+.matiere-maths #btn-reglages { display: none; }
+
+/* Tables de multiplication */
+.choix-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
+.choix-tables button {
+  height: 54px; border-radius: 14px; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  border: 2.5px solid var(--line); background: var(--surface); color: var(--ink-soft); box-shadow: 0 3px 0 var(--line);
+}
+.choix-tables button[aria-pressed="true"] { border-color: var(--pc); background: var(--pc); color: var(--on-color); box-shadow: 0 3px 0 var(--ink-soft); }
+.raccourcis { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.records { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.records li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 12px; border-radius: 12px; background: var(--bg); }
+.chrono { font-variant-numeric: tabular-nums; min-width: 5.2em; justify-content: center; }
+.chrono.urgent { background: var(--red-soft); border-color: var(--red); }
+.jauge { flex: 1 1 220px; min-width: 0; height: 14px; border-radius: 7px; background: var(--surface); border: 2px solid var(--line); overflow: hidden; }
+.jauge div { height: 100%; width: 0; background: var(--accent); border-radius: 5px; transition: width .2s linear; }
+.calcul { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
+  font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.calcul .facteur { color: var(--pc); }
+.calcul .egal { color: var(--ink-soft); }
+.calcul output { min-width: 2.2em; padding: 0 12px; border-radius: 16px; background: var(--bg); border: 3px solid var(--pc, var(--line)); text-align: center; }
+.calcul output.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.calcul output.ko { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.correction { margin: 0; min-height: 1.6em; text-align: center; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--red); }
+.pave { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 360px; width: 100%; justify-self: center; }
+.pave button {
+  height: 64px; border-radius: 16px; font-family: var(--font-display); font-size: 1.9rem; font-weight: 700;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--line);
+  user-select: none; -webkit-user-select: none;
+}
+.pave button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.pave .efface { color: var(--red); font-size: 1.5rem; }
+.lents { display: flex; flex-wrap: wrap; gap: 6px; }
+.niveau-desc { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); }
+.niveau-desc small { color: var(--ink-soft); }
+.durees { align-items: center; }
+.durees small { color: var(--ink-soft); }
+.calcul .q.long { font-size: .72em; }
+.pave .cachee { visibility: hidden; }
+.consigne-calc { margin: 0; text-align: center; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--ink-soft); }
+.calcul .nb { font-size: .85em; }
+.calcul .mots { display: block; flex: 1 1 100%; text-align: center; font-size: .5em; line-height: 1.3; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .62em; line-height: 1.15; margin: 0 4px; }
+.frac > span:first-child { border-bottom: 4px solid currentColor; padding: 0 6px 2px; }
+.frac output { font-size: 1em; min-width: 2.4em; margin-bottom: 4px; }
+.lents span { padding: 4px 10px; border-radius: 10px; background: var(--sun-soft); font-family: var(--font-display); font-weight: 600; }
+
 #confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
 @media (max-width: 520px) {
@@ -289,6 +339,10 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
   .brand h1 { font-size: 2.1rem; }
   .tableau { grid-template-columns: 1fr; }
   #btn-verifier { flex: 1 1 100%; }
+  .calcul { font-size: 2.7rem; }
+  .matieres { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .matieres button { padding: 8px 6px; }
+  .pave button { height: 58px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .feedback { animation: pop .3s cubic-bezier(.3, 1.5, .6, 1); }
@@ -308,7 +362,7 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
   <header>
     <div class="brand">
       <h1 aria-label="Educatio"><span class="p0">E</span><span class="p1">d</span><span class="p2">u</span><span class="p3">c</span><span class="p4">a</span><span class="p5">t</span><span class="p0">i</span><span class="p1">o</span></h1>
-      <p>Entraînement à la conjugaison · 6e</p>
+      <p id="sous-titre">Entraînement à la conjugaison · 6e</p>
     </div>
     <div class="actions-tete">
       <span class="pill pill-hl">Hors ligne</span>
@@ -318,6 +372,13 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
       <button class="btn ghost" id="btn-reglages" type="button">Réglages</button>
     </div>
   </header>
+
+  <nav class="onglets matieres" aria-label="Matière">
+    <button type="button" data-matiere="conj">Conjugaison</button>
+    <button type="button" data-matiere="tables">Tables ×</button>
+    <button type="button" data-matiere="mental">Calcul mental</button>
+    <button type="button" data-matiere="nombres">Nombres</button>
+  </nav>
 
   <section class="panel" id="compte" hidden aria-live="polite"></section>
 
@@ -387,6 +448,58 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
   </main>
 
   <section class="panel fin" id="fin" hidden></section>
+
+  <div id="maths" hidden style="display:grid; gap:20px">
+    <section class="panel" id="m-depart">
+      <h2 id="m-titre">Tables de multiplication</h2>
+      <fieldset id="m-f-tables">
+        <legend>Tables à travailler</legend>
+        <p class="stats">Touche une table pour l'ajouter ou l'enlever. Pour n'en travailler qu'une, touche « Aucune » puis la table choisie.</p>
+        <div class="choix-tables" id="m-tables"></div>
+        <div class="raccourcis">
+          <button type="button" class="lien" data-tables="0-0">Aucune</button>
+          <button type="button" class="lien" data-tables="2-10">De 2 à 10</button>
+          <button type="button" class="lien" data-tables="6-9">Les difficiles (6 à 9)</button>
+          <button type="button" class="lien" data-tables="2-12">Toutes</button>
+        </div>
+      </fieldset>
+      <fieldset id="m-f-niveau" hidden>
+        <legend>Niveau</legend>
+        <div class="choix-tables" id="m-niveaux"></div>
+        <p class="niveau-desc" id="m-niveau-desc"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Épreuve</legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="m-mode" id="m-mode-serie" value="serie" checked> 20 calculs chronométrés <small>(une erreur : +5 s)</small></label>
+          <label class="opt"><input type="radio" name="m-mode" id="m-mode-rebours" value="rebours"> Compte à rebours <small>(le plus de bonnes réponses)</small></label>
+        </div>
+        <div class="options durees" id="m-durees" hidden></div>
+      </fieldset>
+      <div><span class="label">Tes records</span><ul class="records" id="m-records"></ul></div>
+      <p class="hint" id="m-hint"></p>
+      <div class="panel-foot"><button class="btn" id="m-go" type="button">C'est parti !</button></div>
+    </section>
+
+    <section id="m-jeu" hidden style="display:grid; gap:20px">
+      <div class="status">
+        <div class="jauge" aria-hidden="true"><div id="m-jauge"></div></div>
+        <div class="counters">
+          <span class="pill chrono" id="m-chrono" title="Chronomètre">0,0 s</span>
+          <span class="pill score" title="Bonnes réponses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><span id="m-score">0</span></span>
+        </div>
+      </div>
+      <article class="carte" id="m-carte">
+        <p class="consigne-calc" id="m-consigne" hidden></p>
+        <div class="calcul" id="m-calcul" aria-live="polite"></div>
+        <p class="correction" id="m-correction"></p>
+        <div class="pave" id="m-pave"></div>
+        <div class="panel-foot"><button class="lien" type="button" id="m-abandon">Arrêter</button></div>
+      </article>
+    </section>
+
+    <section class="panel fin" id="m-fin" hidden></section>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1172,7 +1285,7 @@ function nouvelleSerie(items, defi = null) {
     defi, debut: Date.now() };
   $('pill-defi').hidden = !defi;
   if (defi) $('pill-defi').textContent = defi.adversaires.length ? `Défi contre ${defi.adversaires.join(', ')}` : 'Défi';
-  $('fin').hidden = true; $('jeu').hidden = document.body.classList.contains('porte-fermee');
+  $('fin').hidden = true; $('jeu').hidden = document.body.classList.contains('porte-fermee') || matiere !== 'conj';
   questionSuivante();
 }
 
@@ -1524,12 +1637,14 @@ const VUES_ACCUEIL = ['connexion', 'inscription', 'oubli'];
 function afficherPorte(ouverte) {
   document.body.classList.toggle('porte-fermee', !ouverte);
   if (!ouverte) {
-    $('jeu').hidden = true; $('fin').hidden = true; $('reglages').hidden = true;
+    $('jeu').hidden = true; $('fin').hidden = true; $('reglages').hidden = true; $('maths').hidden = true;
+    arreterCalculs();
     if ($('compte').hidden || !VUES_ACCUEIL.includes(vueCompte)) ouvrirCompte('connexion');
     return;
   }
   if (vueCompte !== 'nouveau-mdp' && vueCompte !== 'profil') $('compte').hidden = true;
-  if ($('fin').hidden) { $('jeu').hidden = false; if ($('compte').hidden) $('answer').focus(); }
+  montrerMatiere();
+  if (matiere === 'conj' && $('fin').hidden && $('compte').hidden) $('answer').focus();
 }
 
 function ouvrirCompte(vue) {
@@ -1653,7 +1768,8 @@ async function afficherProfil(c) {
       <div><b>${pct} %</b><span>de bonnes réponses</span></div>
       <div><b>${profil.record}</b><span>record d'affilée</span></div>
     </div>
-    <div><span class="label">Mes dernières séries</span><ul class="historique" id="historique"><li>Chargement…</li></ul></div>
+    <div><span class="label">Calculs</span><ul class="historique" id="profil-maths"><li>Chargement…</li></ul></div>
+    <div><span class="label">Mes dernières séries de conjugaison</span><ul class="historique" id="historique"><li>Chargement…</li></ul></div>
     <p class="stats">Ton code ami : <b class="code">${esc(profil.code_ami)}</b>. Donne-le à tes copains pour suivre vos progrès : <button type="button" class="lien" data-vue="amis">voir mes amis</button>.</p>
     <div class="panel-foot">
       <button class="btn ghost" type="button" id="btn-deconnexion">Me déconnecter</button>
@@ -1676,7 +1792,7 @@ async function afficherProfil(c) {
   $('btn-supprimer').onclick = () => { $('confirmer-suppression').hidden = false; $('btn-supprimer').hidden = true; $('btn-garder').focus(); };
   $('btn-garder').onclick = () => { $('confirmer-suppression').hidden = true; $('btn-supprimer').hidden = false; msgCompte(''); };
   $('btn-confirmer-suppression').onclick = supprimerCompte;
-  $('btn-jouer').onclick = () => { $('compte').hidden = true; $('answer').focus(); };
+  $('btn-jouer').onclick = () => { $('compte').hidden = true; if (matiere === 'conj') $('answer').focus(); };
   c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
   const { data } = await sb.from('series').select('temps, score, longueur, exceptions, joue_le').order('joue_le', { ascending: false }).limit(5);
   const h = $('historique'); if (!h) return;
@@ -1684,6 +1800,27 @@ async function afficherProfil(c) {
     ? data.map(s => `<li><span>${new Date(s.joue_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span>
         <span>${s.temps.map(t => TEMPS[t] ? TEMPS[t].nom : esc(t)).join(', ')}${s.exceptions ? ' · exceptions' : ''}</span><b>${s.score} / ${s.longueur}</b></li>`).join('')
     : '<li>Pas encore de série terminée. À toi de jouer !</li>';
+  afficherMathsProfil();
+}
+
+async function afficherMathsProfil() {
+  const z = $('profil-maths'); if (!z) return;
+  const { data, error } = await appel(sb.from('series_maths').select('exercice, niveau, tables, mode, score, longueur, duree_ms').order('joue_le', { ascending: false }).limit(500));
+  if (error) { z.innerHTML = '<li>Pas encore activé sur le serveur.</li>'; return; }
+  if (!data.length) { z.innerHTML = '<li>Pas encore de série de calculs. Essaie « Tables × », « Calcul mental » ou « Nombres » !</li>'; return; }
+  const lignes = [];
+  for (const [exo, nom] of [['tables', 'Tables ×'], ['mental', 'Calcul mental'], ['nombres', 'Nombres']]) {
+    const series = data.filter(s => s.exercice === exo);
+    if (!series.length) continue;
+    let record = null;
+    for (const s of series.filter(s => s.mode === 'serie')) {
+      const r = { score: s.score, longueur: s.longueur, duree: s.duree_ms, exo, tables: s.tables, niveau: s.niveau };
+      if (meilleur('serie', r, record)) record = r;
+    }
+    const niveauMax = exo !== 'tables' ? Math.max(...series.map(s => s.niveau || 1)) : 0;
+    lignes.push(`<li><span><b>${nom}</b> · ${pluriel(series.length, 'série')}${niveauMax ? ` · jusqu'au niveau ${niveauMax}` : ''}</span>${record ? `<span>record 20 calculs : <b>${secondes(record.duree)}</b> <small>(${nomParam(record)})</small></span>` : ''}</li>`);
+  }
+  z.innerHTML = lignes.join('');
 }
 
 async function supprimerCompte() {
@@ -1712,7 +1849,7 @@ function afficherConfidentialite(c) {
         <ul>
           <li>Ton <b>pseudo</b> et ton <b>e-mail</b>.</li>
           <li>Ton <b>mot de passe</b>, protégé : personne ne peut le lire.</li>
-          <li>Tes <b>résultats</b> : séries jouées, scores, verbes ratés, ainsi que tes amis et tes défis.</li>
+          <li>Tes <b>résultats</b> : séries jouées, scores, temps, verbes et calculs ratés, ainsi que tes amis et tes défis.</li>
         </ul>
         <p>C'est tout : pas de nom, pas d'âge, pas d'adresse, pas de publicité. En mode hors ligne, rien n'est envoyé.</p></section>
       <section><h3>Qui les voit</h3>
@@ -1968,6 +2105,7 @@ function jouerDefi(d) {
   }).filter(Boolean);
   if (!items.length) return msgCompte('Ce défi ne peut pas être joué sur cette version de l\'appli.');
   $('compte').hidden = true;
+  changerMatiere('conj');
   const adversaires = (d.joueurs || []).filter(j => !j.moi).map(j => j.pseudo);
   nouvelleSerie(items, { id: d.defi, adversaires, longueur: d.questions.length });
 }
@@ -1987,11 +2125,13 @@ async function terminerDefi() {
 async function appel(requete) { try { return await requete; } catch (e) { return { error: e }; } }
 function lireAttente() { try { return JSON.parse(localStorage.getItem(ATTENTE) || '[]'); } catch (e) { return []; } }
 function ecrireAttente(l) { try { localStorage.setItem(ATTENTE, JSON.stringify(l)); } catch (e) {} }
-async function enregistrerSerieEnLigne(donnees) {
+async function enregistrerSerieEnLigne(donnees, rpc = 'enregistrer_serie') {
   if (modeHorsLigne) return 'hors-ligne';
   if (!sb || !session) return 'local';
-  const { error } = await appel(sb.rpc('enregistrer_serie', donnees));
-  if (error) { ecrireAttente([...lireAttente(), { uid: session.user.id, donnees }]); return 'attente'; }
+  const { error } = await appel(sb.rpc(rpc, donnees));
+  // Fonction absente du serveur (étape pas encore installée) : inutile de garder en attente
+  if (error && /PGRST202|Could not find the function/i.test(error.code + ' ' + error.message)) return 'pas-active';
+  if (error) { ecrireAttente([...lireAttente(), { uid: session.user.id, rpc, donnees }]); return 'attente'; }
   const { data } = await sb.from('profils').select('*').eq('id', session.user.id).maybeSingle();
   if (data) profil = data;
   return 'ok';
@@ -2001,7 +2141,7 @@ async function envoyerEnAttente() {
   const reste = [];
   for (const a of lireAttente()) {
     if (a.uid !== session.user.id) { reste.push(a); continue; }
-    const { error } = await appel(sb.rpc('enregistrer_serie', a.donnees));
+    const { error } = await appel(sb.rpc(a.rpc || 'enregistrer_serie', a.donnees));
     if (error) reste.push(a);
   }
   ecrireAttente(reste);
@@ -2012,6 +2152,7 @@ function entrerHorsLigne() {
   document.body.classList.add('hors-ligne');
   afficherPorte(true);
   nouvelleSerie();
+  if (matiere !== 'conj') departCalculs();
 }
 function quitterHorsLigne(versConnexion = true) {
   modeHorsLigne = false;
@@ -2047,6 +2188,423 @@ function initCompte() {
   });
 }
 
+// ---------- Matières ----------
+// La conjugaison, les tables de multiplication et le calcul mental partagent le compte, les amis et l'en-tête.
+const MATIERE = 'educatio-matiere';
+const SOUS_TITRES = { conj: 'Entraînement à la conjugaison · 6e', tables: 'Tables de multiplication · 6e', mental: 'Calcul mental · 6e', nombres: 'Nombres entiers et décimaux · 6e' };
+let matiere = 'conj';
+try { const m = localStorage.getItem(MATIERE); if (m === 'maths') matiere = 'tables'; else if (SOUS_TITRES[m]) matiere = m; } catch (e) {}
+function montrerMatiere() {
+  const fermee = document.body.classList.contains('porte-fermee'), maths = matiere !== 'conj';
+  document.body.classList.toggle('matiere-maths', maths);
+  document.querySelectorAll('[data-matiere]').forEach(b => b.classList.toggle('actif', b.dataset.matiere === matiere));
+  $('sous-titre').textContent = SOUS_TITRES[matiere];
+  if (maths) { $('fin').hidden = true; $('reglages').hidden = true; }
+  $('maths').hidden = fermee || !maths;
+  $('jeu').hidden = fermee || maths || !$('fin').hidden;
+}
+function changerMatiere(m) {
+  if (m === matiere) return;
+  arreterCalculs();
+  matiere = m;
+  try { localStorage.setItem(MATIERE, m); } catch (e) {}
+  $('compte').hidden = true;
+  if (m !== 'conj') departCalculs();
+  montrerMatiere();
+}
+document.querySelectorAll('[data-matiere]').forEach(b => b.onclick = () => changerMatiere(b.dataset.matiere));
+
+// ---------- Calculs : tables de multiplication et calcul mental ----------
+// Deux épreuves pour les deux : 20 calculs le plus vite possible (une erreur coûte 5 s),
+// ou un compte à rebours dont on choisit la durée (le plus de bonnes réponses).
+// La réponse est vérifiée dès qu'elle a le bon nombre de caractères : pas besoin d'appuyer sur « OK ».
+// Une question : { texte, rep } ; pour les tables, aussi { a, b } (pour les couleurs et les calculs ratés).
+const TABLES_DISPO = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const M_LONGUEUR = 20, M_PENALITE = 5000, M_PAUSE_ERREUR = 1400;
+const M_DUREES = [30, 60, 120, 180, 300];
+const M_EPREUVES = { serie: '20 calculs', rebours: 'Compte à rebours' };
+let calc = null; // la série en cours
+
+// Les nombres s'écrivent à la française : virgule, et pas d'espace dans les milliers (plus simple à taper)
+const nombre = x => (Math.round(x * 1000) / 1000).toLocaleString('fr-FR', { useGrouping: false, maximumFractionDigits: 3 });
+const hasard = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+const op = (a, signe, b, r) => ({ texte: `${nombre(a)} ${signe} ${nombre(b)}`, rep: nombre(r) });
+const plusOuMoins = (a, b) => Math.random() < 0.5 ? op(a, '+', b, a + b) : op(a + b, '−', b, a);
+
+// Calcul mental : 10 niveaux, du CP-CE1 jusqu'au programme de 6e (décimaux)
+const NIVEAUX = [
+  { nom: 'Additions jusqu\'à 20', ex: '7 + 8', tirer: () => { const a = hasard(2, 10), b = hasard(2, 10); return op(a, '+', b, a + b); } },
+  { nom: 'Additions et soustractions jusqu\'à 20', ex: '15 − 7', tirer: () => plusOuMoins(hasard(2, 10), hasard(2, 10)) },
+  { nom: 'Nombres à 2 chiffres, sans retenue', ex: '43 + 25 · 68 − 23', tirer: () => {
+    const d1 = hasard(1, 8), u1 = hasard(0, 9);
+    return plusOuMoins(d1 * 10 + u1, hasard(1, 9 - d1) * 10 + hasard(0, 9 - u1));
+  } },
+  { nom: 'Nombres à 2 chiffres, avec retenue', ex: '47 + 38 · 72 − 29', tirer: () => {
+    const d1 = hasard(1, 7), u1 = hasard(1, 9);
+    return plusOuMoins(d1 * 10 + u1, hasard(1, 8 - d1) * 10 + hasard(10 - u1, 9));
+  } },
+  { nom: 'Tables et divisions', ex: '7 × 8 · 56 ÷ 7', tirer: () => {
+    const a = hasard(2, 10), b = hasard(2, 10);
+    return Math.random() < 0.5 ? op(a, '×', b, a * b) : op(a * b, '÷', a, b);
+  } },
+  { nom: '× et ÷ par 10, 100, 1000 · compléments à 100', ex: '37 × 100 · 4500 ÷ 10 · 100 − 37', tirer: () => {
+    const p = pick([10, 100, 1000]), r = Math.random(), a = hasard(2, 99);
+    if (r < 0.35) return op(a, '×', p, a * p);
+    if (r < 0.7) return op(a * p, '÷', p, a);
+    const c = hasard(11, 89); return op(100, '−', c, 100 - c);
+  } },
+  { nom: 'Doubles, moitiés, × par un chiffre', ex: '23 × 4 · 86 ÷ 2', tirer: () => {
+    if (Math.random() < 0.3) { const a = hasard(6, 49) * 2; return op(a, '÷', 2, a / 2); }
+    const a = hasard(12, 49), b = hasard(2, 6); return op(a, '×', b, a * b);
+  } },
+  { nom: 'Nombres décimaux : + et −', ex: '2,5 + 1,7 · 5 − 1,5', tirer: () => {
+    if (Math.random() < 0.25) { const e = hasard(2, 10), d = hasard(1, e * 10 - 1) / 10; return op(e, '−', d, e - d); }
+    return plusOuMoins(hasard(5, 99) / 10, hasard(5, 99) / 10);
+  } },
+  { nom: 'Décimaux × et ÷ par 10, 100, 1000', ex: '3,45 × 100 · 27 ÷ 100', tirer: () => {
+    const p = pick([10, 100, 1000]);
+    if (Math.random() < 0.5) { const a = hasard(1, 999) / pick([10, 100]); return op(a, '×', p, a * p); }
+    const b = hasard(1, 999); return op(b, '÷', p, b / p);
+  } },
+  { nom: 'Défi champion : tout mélangé', ex: '25 × 12 · 1000 − 365 · 0,5 × 8', tirer: () => {
+    switch (hasard(0, 6)) {
+      case 0: { const a = pick([25, 50]), b = hasard(3, 12); return op(a, '×', b, a * b); }
+      case 1: { const a = hasard(101, 899); return op(1000, '−', a, 1000 - a); }
+      case 2: { const a = pick([0.5, 0.25, 1.5, 2.5]), b = pick([2, 4, 6, 8, 10, 12]); return op(a, '×', b, a * b); }
+      case 3: { const a = hasard(12, 45); return op(a, '×', 11, a * 11); }
+      case 4: { const a = hasard(120, 899), b = pick([9, 19, 99]); return Math.random() < 0.5 ? op(a, '+', b, a + b) : op(a, '−', b, a - b); }
+      case 5: return NIVEAUX[6].tirer();
+      default: return NIVEAUX[7].tirer();
+    }
+  } },
+];
+NIVEAUX.forEach((n, i) => n.virgule = i >= 7);
+
+// Nombres entiers et décimaux : 9 niveaux sur la numération du programme de 6e.
+// Les nombres sont tirés chiffre par chiffre et gardés en texte : aucune erreur d'arrondi possible.
+const RANGS = { '-3': 'millièmes', '-2': 'centièmes', '-1': 'dixièmes', 0: 'unités', 1: 'dizaines', 2: 'centaines', 3: 'milliers', 4: 'dizaines de mille' };
+const singulier = r => RANGS[r].replace(/s(?= |$)/, '');
+const deRang = r => (/^[aeiouéh]/.test(RANGS[r]) ? 'd\'' : 'de ') + RANGS[r];
+const grouper = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const ecrire = n => grouper(n.ent) + (n.dec ? ',' + n.dec : '');
+function tirerNombre(nbEnt, nbDec) {
+  const ent = String(hasard(nbEnt > 1 ? 10 ** (nbEnt - 1) : 0, 10 ** nbEnt - 1));
+  let dec = '';
+  for (let i = 0; i < nbDec; i++) dec += i === nbDec - 1 ? hasard(1, 9) : hasard(0, 9); // pas de zéro inutile à la fin
+  return { ent, dec };
+}
+const chiffreDe = (n, r) => r >= 0 ? n.ent[n.ent.length - 1 - r] : n.dec[-r - 1];
+// Nombre entier de dizaines, de dixièmes… : on garde les chiffres jusqu'à ce rang
+const nombreDe = (n, r) => {
+  const milliemes = n.ent + n.dec.padEnd(3, '0');
+  return milliemes.slice(0, Math.max(0, milliemes.length - 3 - r)).replace(/^0+(?=\d)/, '') || '0';
+};
+const melanger = a => { for (let i = a.length - 1; i > 0; i--) { const j = hasard(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Affichage : {?} marque la place de la réponse
+const nb = n => `<span class="nb">${ecrire(n)}</span>`;
+const frac = (num, den) => `<span class="frac"><span>${num}</span><span>${den}</span></span>`;
+const qChiffre = (n, r) => ({ consigne: `Quel est le chiffre des ${RANGS[r]} ?`, html: `${nb(n)}<span class="egal">→</span>{?}`,
+  texte: `chiffre des ${RANGS[r]} de ${ecrire(n)}`, lien: ' : ', rep: chiffreDe(n, r) });
+const qNombreDe = (n, r) => ({ consigne: `Combien y a-t-il ${deRang(r)} en tout dans ce nombre ?`, html: `${nb(n)}<span class="egal">→</span>{?}`,
+  texte: `nombre ${deRang(r)} dans ${ecrire(n)}`, lien: ' : ', rep: nombreDe(n, r) });
+
+const NOMBRES = [
+  { nom: 'Le chiffre des… (nombres entiers)', ex: 'chiffre des centaines de 4 572 → 5', tirer: () => {
+    const n = tirerNombre(hasard(3, 5), 0); return qChiffre(n, hasard(0, n.ent.length - 1));
+  } },
+  { nom: 'Le nombre de… (nombres entiers)', ex: 'nombre de dizaines dans 4 572 → 457', tirer: () => {
+    const n = tirerNombre(hasard(3, 5), 0); return qNombreDe(n, hasard(1, n.ent.length - 1));
+  } },
+  { nom: 'Le chiffre des… (nombres décimaux)', ex: 'chiffre des centièmes de 34,567 → 6', tirer: () => {
+    const n = tirerNombre(hasard(1, 3), hasard(1, 3));
+    return qChiffre(n, Math.random() < 0.65 ? -hasard(1, n.dec.length) : hasard(0, n.ent.length - 1));
+  } },
+  { nom: 'Le nombre de… (nombres décimaux)', ex: 'nombre de centièmes dans 34,56 → 3456', tirer: () => {
+    const n = tirerNombre(hasard(1, 2), hasard(1, 3));
+    return qNombreDe(n, Math.random() < 0.75 ? -hasard(1, n.dec.length) : hasard(0, n.ent.length - 1));
+  } },
+  { nom: 'Fraction décimale → nombre à virgule', ex: '47/10 = 4,7 · 3/100 = 0,03', virgule: true, tirer: () => {
+    const p = 10 ** hasard(1, 3), num = hasard(1, Math.random() < 0.5 ? p - 1 : p * 10 - 1);
+    return { html: frac(num, p), texte: `${num}/${p}`, rep: nombre(num / p) };
+  } },
+  { nom: 'Entier + fractions décimales', ex: '5 + 5/10 = 5,5 · 3 + 4/100 = 3,04', virgule: true, tirer: () => {
+    const e = hasard(1, 20), p = 10 ** hasard(1, 3);
+    const parts = Math.random() < 0.3 ? [[hasard(1, 9), 10], [hasard(1, 9), 100]] : [[hasard(1, p - 1), p]];
+    const termes = [{ h: String(e), t: String(e) }, ...parts.map(([a, d]) => ({ h: frac(a, d), t: `${a}/${d}` }))];
+    if (Math.random() < 0.3) termes.reverse();
+    const milliemes = e * 1000 + parts.reduce((s, [a, d]) => s + a * 1000 / d, 0);
+    return { html: termes.map(x => x.h).join(' + '), texte: termes.map(x => x.t).join(' + '), rep: nombre(milliemes / 1000) };
+  } },
+  { nom: 'Nombre à virgule → fraction décimale', ex: '2,35 = 235/100', tirer: () => {
+    const n = tirerNombre(hasard(1, 2), hasard(1, 3));
+    const k = Math.random() < 0.25 ? Math.min(3, n.dec.length + 1) : n.dec.length, p = 10 ** k;
+    return { consigne: 'Complète la fraction', html: `${nb(n)}<span class="egal">=</span>${frac('{?}', p)}`,
+      texte: `${ecrire(n)} = …/${p}`, lien: ' → ', rep: nombreDe(n, -k) };
+  } },
+  { nom: 'Décomposition → nombre', ex: '3 dizaines + 4 unités + 5 centièmes = 34,05', virgule: true, tirer: () => {
+    const rangs = melanger([-3, -2, -1, 0, 1, 2]).slice(0, hasard(2, 4));
+    if (Math.random() < 0.7) rangs.sort((a, b) => b - a); // le plus souvent dans l'ordre
+    let milliemes = 0;
+    const texte = rangs.map(r => { const c = hasard(1, 9); milliemes += c * 10 ** (r + 3); return `${c} ${c > 1 ? RANGS[r] : singulier(r)}`; }).join(' + ');
+    return { consigne: 'Écris ce nombre', html: `<span class="mots">${esc(texte)}</span>`, texte, rep: nombre(milliemes / 1000) };
+  } },
+  { nom: 'Défi : tout mélangé', ex: 'un peu de tout, des niveaux 3 à 8', virgule: true, tirer: () => NOMBRES[hasard(2, 7)].tirer() },
+];
+// Exercices à niveaux (les tables, elles, se choisissent une par une)
+const EXOS = { mental: { titre: 'Calcul mental', niveaux: NIVEAUX }, nombres: { titre: 'Nombres entiers et décimaux', niveaux: NOMBRES } };
+const avecVirgule = c => c.exo !== 'tables' && !!EXOS[c.exo].niveaux[c.niveau - 1].virgule;
+
+const mStats = () => {
+  const m = stats.maths = Object.assign({ tables: [2, 3, 4, 5, 6, 7, 8, 9, 10], niveaux: {}, mode: 'serie', duree: 60, records: {}, fautes: {} }, stats.maths || {});
+  if (!M_EPREUVES[m.mode]) m.mode = 'rebours'; // ancienne épreuve « 1 minute »
+  return m;
+};
+const cleFait = (a, b) => `${Math.min(a, b)}x${Math.max(a, b)}`;
+const cleRecord = c => [c.exo, c.mode, c.mode === 'rebours' ? c.duree : '', c.exo === 'tables' ? c.tables.join(',') : c.niveau].join('|');
+const secondes = ms => (ms / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
+const dureeTexte = s => s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`;
+const chronoTexte = ms => ms < 60000 ? secondes(ms) : `${Math.floor(ms / 60000)} min ${String(Math.floor(ms / 1000) % 60).padStart(2, '0')} s`;
+const nomTables = t => t.length === 1 ? `table de ${t[0]}` : t.every((x, i) => i === 0 || x === t[i - 1] + 1) ? `tables de ${t[0]} à ${t[t.length - 1]}` : `tables de ${t.join(', ')}`;
+const nomParam = c => c.exo === 'tables' ? nomTables(c.tables) : `niveau ${c.niveau}`;
+const nomEpreuve = c => c.mode === 'rebours' ? `${dureeTexte(c.duree)} chrono` : M_EPREUVES.serie;
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+// Un record est meilleur : moins de temps pour 20 calculs, plus de bonnes réponses au compte à rebours
+const meilleur = (mode, a, b) => !b || (mode === 'serie' ? a.duree < b.duree : a.score > b.score || (a.score === b.score && a.longueur < b.longueur));
+const texteRecord = (mode, r) => mode === 'serie' ? `${secondes(r.duree)} (${r.score}/${r.longueur})` : pluriel(r.score, 'bonne réponse');
+
+// Écran de départ : on lit les choix directement dans les boutons
+const tablesChoisies = () => [...$('m-tables').querySelectorAll('[aria-pressed="true"]')].map(b => +b.dataset.table);
+const niveauChoisi = () => +($('m-niveaux').querySelector('[aria-pressed="true"]') || { dataset: { niveau: 1 } }).dataset.niveau;
+const choix = () => ({
+  exo: matiere, tables: tablesChoisies(), niveau: niveauChoisi(),
+  mode: $('m-mode-rebours').checked ? 'rebours' : 'serie', duree: +(document.querySelector('[name="m-duree"]:checked') || { value: 60 }).value,
+});
+
+function departCalculs() {
+  if (matiere === 'conj') return;
+  const m = mStats(), exo = EXOS[matiere];
+  $('m-titre').textContent = exo ? exo.titre : 'Tables de multiplication';
+  $('m-f-tables').hidden = !!exo; $('m-f-niveau').hidden = !exo;
+  $('m-tables').innerHTML = TABLES_DISPO.map((t, i) => `<button type="button" class="p${i % 6}" data-table="${t}" aria-pressed="${m.tables.includes(t)}" aria-label="Table de ${t}">${t}</button>`).join('');
+  $('m-tables').querySelectorAll('button').forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); majDepart(); });
+  document.querySelectorAll('[data-tables]').forEach(b => b.onclick = () => {
+    const [de, a] = b.dataset.tables.split('-').map(Number);
+    $('m-tables').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.table >= de && +x.dataset.table <= a));
+    majDepart();
+  });
+  const niveau = m.niveaux[matiere] || (matiere === 'mental' && m.niveau) || 1;
+  $('m-niveaux').innerHTML = (exo ? exo.niveaux : []).map((n, i) => `<button type="button" class="p${i % 6}" data-niveau="${i + 1}" aria-pressed="${niveau === i + 1}" aria-label="Niveau ${i + 1} : ${n.nom}">${i + 1}</button>`).join('');
+  $('m-niveaux').querySelectorAll('button').forEach(b => b.onclick = () => {
+    $('m-niveaux').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    majDepart();
+  });
+  $('m-durees').innerHTML = '<small>Durée :</small>' + M_DUREES.map(s => `<label class="opt"><input type="radio" name="m-duree" value="${s}" ${s === m.duree ? 'checked' : ''}> ${dureeTexte(s)}</label>`).join('');
+  $('m-mode-' + m.mode).checked = true;
+  document.querySelectorAll('[name="m-mode"], [name="m-duree"]').forEach(r => r.onchange = majDepart);
+  $('m-hint').textContent = '';
+  $('m-depart').hidden = false; $('m-jeu').hidden = true; $('m-fin').hidden = true;
+  majDepart();
+}
+
+function majDepart() {
+  const c = choix(), m = mStats();
+  $('m-durees').hidden = c.mode !== 'rebours';
+  if (EXOS[c.exo]) {
+    const n = EXOS[c.exo].niveaux[c.niveau - 1];
+    $('m-niveau-desc').innerHTML = `<b>Niveau ${c.niveau} : ${esc(n.nom)}</b><br><small>Exemple : ${esc(n.ex)}</small>`;
+  }
+  if (c.exo === 'tables' && !c.tables.length) { $('m-records').innerHTML = '<li>Choisis au moins une table.</li>'; return; }
+  const ligne = (mode, libelle) => {
+    const r = m.records[cleRecord({ ...c, mode })];
+    return `<li><span>${libelle}${mode === c.mode ? ' ←' : ''}</span><b>${r ? texteRecord(mode, r) : 'pas encore de record'}</b></li>`;
+  };
+  const avec = c.exo !== 'tables' ? `Au ${nomParam(c)}` : `Avec ${c.tables.length > 1 ? 'les' : 'la'} ${nomParam(c)}`;
+  $('m-records').innerHTML = `<li><span>${avec}</span></li>` + ligne('serie', M_EPREUVES.serie) + ligne('rebours', `Compte à rebours de ${dureeTexte(c.duree)}`);
+  if (modeHorsLigne) $('m-records').insertAdjacentHTML('beforeend', '<li><small>Mode hors ligne : les records ne sont pas gardés.</small></li>');
+}
+
+function tirerCalcul() {
+  if (calc.exo !== 'tables') {
+    // On évite de reposer tout de suite la même question
+    let q; for (let i = 0; i < 5; i++) { q = EXOS[calc.exo].niveaux[calc.niveau - 1].tirer(); if (q.texte !== calc.dernier) break; }
+    return q;
+  }
+  const fautes = mStats().fautes, candidats = [];
+  for (const t of calc.tables) for (let b = 2; b <= 10; b++) {
+    if (calc.dernier === cleFait(t, b)) continue;
+    candidats.push({ t, b, poids: 1 + Math.min(4, fautes[cleFait(t, b)] || 0) });
+  }
+  let r = Math.random() * candidats.reduce((s, c) => s + c.poids, 0), c = candidats[0];
+  for (const x of candidats) { r -= x.poids; if (r <= 0) { c = x; break; } }
+  // La table travaillée peut être à gauche ou à droite du ×
+  const [a, b] = Math.random() < 0.5 ? [c.t, c.b] : [c.b, c.t];
+  return { a, b, texte: `${a} × ${b}`, rep: String(a * b) };
+}
+
+function lancerCalculs(c, imposes = null) {
+  if (c.exo === 'tables' && !c.tables.length) { $('m-hint').textContent = 'Choisis au moins une table.'; return; }
+  const m = mStats();
+  if (c.exo === 'tables') m.tables = c.tables; else m.niveaux[c.exo] = c.niveau;
+  m.mode = c.mode; m.duree = c.duree; ecrireStats();
+  calc = { ...c, imposes, n: 0, score: 0, erreurs: [], temps: [], debut: performance.now(), penalites: 0, pause: false, dernier: null, fini: false };
+  calc.longueur = imposes ? imposes.length : c.mode === 'serie' ? M_LONGUEUR : 0;
+  $('m-pave').querySelector('.virgule').classList.toggle('cachee', !avecVirgule(calc));
+  $('m-depart').hidden = true; $('m-fin').hidden = true; $('m-jeu').hidden = false;
+  calculSuivant();
+  calc.minuteur = setInterval(tic, 100);
+  tic();
+}
+
+function calculSuivant() {
+  if (calc.longueur && calc.n >= calc.longueur) return finCalculs();
+  const q = calc.imposes ? calc.imposes[calc.n] : tirerCalcul();
+  calc.q = { ...q, debut: performance.now() };
+  calc.dernier = q.a ? cleFait(q.a, q.b) : q.texte;
+  calc.saisie = ''; calc.pause = false;
+  // Couleur de la carte : celle de la table travaillée, ou celle du niveau
+  const i = q.a ? TABLES_DISPO.indexOf(calc.tables.includes(q.a) ? q.a : q.b) : calc.niveau - 1;
+  $('m-carte').className = 'carte p' + (Math.max(0, i) % 6);
+  $('m-consigne').hidden = !q.consigne; $('m-consigne').textContent = q.consigne || '';
+  const corps = q.a ? `<span class="facteur">${q.a}</span> × <span class="facteur">${q.b}</span>` : q.html || esc(q.texte);
+  const reponse = '<output id="m-rep">&nbsp;</output>';
+  $('m-calcul').innerHTML = corps.includes('{?}') ? corps.replace('{?}', reponse)
+    : `<span class="q${!q.html && q.texte.length > 7 ? ' long' : ''}">${corps}</span><span class="egal">=</span>${reponse}`;
+  $('m-correction').textContent = '';
+  majCalculs();
+}
+
+function ecoule() { return performance.now() - calc.debut + calc.penalites; }
+function tic() {
+  if (!calc || calc.fini) return;
+  if (calc.mode === 'rebours') {
+    const total = calc.duree * 1000, reste = Math.max(0, total - (performance.now() - calc.debut));
+    $('m-chrono').textContent = chronoTexte(reste);
+    $('m-chrono').classList.toggle('urgent', reste < 10000);
+    $('m-jauge').style.width = (100 * (1 - reste / total)) + '%';
+    if (reste <= 0) finCalculs();
+  } else {
+    $('m-chrono').textContent = chronoTexte(ecoule());
+    $('m-chrono').classList.remove('urgent');
+  }
+}
+function majCalculs() {
+  $('m-score').textContent = calc.longueur ? `${calc.score} / ${calc.n}` : calc.score;
+  if (calc.longueur) $('m-jauge').style.width = (100 * calc.n / calc.longueur) + '%';
+}
+
+function toucheCalcul(k) {
+  if (!calc || calc.fini || calc.pause || $('m-jeu').hidden) return;
+  if (k === 'efface') calc.saisie = calc.saisie.slice(0, -1);
+  else if (k === ',' && (!avecVirgule(calc) || calc.saisie.includes(','))) return;
+  else if (calc.saisie.length < 9) calc.saisie += k;
+  $('m-rep').textContent = calc.saisie || ' ';
+  if (calc.saisie.length >= calc.q.rep.length) verifierCalcul();
+}
+
+function verifierCalcul() {
+  const q = calc.q, ms = performance.now() - q.debut, bon = calc.saisie === q.rep;
+  const fautes = mStats().fautes, cle = q.a ? cleFait(q.a, q.b) : null;
+  calc.n++;
+  calc.temps.push({ texte: q.texte, lien: q.lien, rep: q.rep, ms, bon });
+  if (bon) {
+    calc.score++;
+    // Une table réussie vite efface une ancienne erreur
+    if (cle && fautes[cle] && ms < 4000) fautes[cle]--;
+    $('m-rep').className = 'ok';
+  } else {
+    if (cle) fautes[cle] = Math.min(5, (fautes[cle] || 0) + 1);
+    calc.erreurs.push({ ...q, donnee: calc.saisie });
+    if (calc.mode === 'serie') calc.penalites += M_PENALITE;
+    $('m-rep').className = 'ko';
+    $('m-correction').textContent = `${q.texte}${q.lien || ' = '}${q.rep}${calc.mode === 'serie' ? ' · +5 s' : ''}`;
+  }
+  majCalculs();
+  calc.pause = true;
+  setTimeout(() => { if (calc && !calc.fini) calculSuivant(); }, bon ? 180 : M_PAUSE_ERREUR);
+}
+
+function arreterCalculs() {
+  if (!calc) return;
+  clearInterval(calc.minuteur);
+  calc.fini = true;
+}
+
+function finCalculs() {
+  if (!calc || calc.fini) return;
+  arreterCalculs();
+  const c = calc, m = mStats();
+  const duree = c.mode === 'rebours' ? c.duree * 1000 : Math.round(ecoule());
+  const res = { score: c.score, longueur: c.n, duree, le: Date.now() };
+  // Les séries « Refaire mes erreurs » ne comptent pas pour les records
+  const cle = cleRecord(c), ancien = m.records[cle];
+  const record = !c.imposes && !modeHorsLigne && c.score > 0 && meilleur(c.mode, res, ancien);
+  if (record) m.records[cle] = res;
+  ecrireStats();
+
+  const lents = c.temps.filter(t => t.bon).sort((x, y) => y.ms - x.ms).slice(0, 3).filter(t => t.ms > 2500);
+  const moyenne = c.temps.length ? c.temps.reduce((s, t) => s + t.ms, 0) / c.temps.length : 0;
+  const titre = c.n === 0 ? 'Pas de calcul cette fois !'
+    : c.erreurs.length === 0 ? 'Aucune erreur, bravo !' : c.score >= c.n * 0.8 ? 'Très bien !' : 'Continue, ça va venir !';
+  const suivant = c.exo !== 'tables' && c.niveau < EXOS[c.exo].niveaux.length && c.n >= 10 && c.score >= c.n * 0.9 && !c.imposes;
+  const fin = $('m-fin');
+  fin.innerHTML = `<h2>${titre}</h2>
+    ${record ? `<p><span class="badge">${ancien ? 'Nouveau record !' : 'Premier record !'}</span></p>` : ''}
+    <div class="score-big">${c.mode === 'serie' ? chronoTexte(duree) : `${c.score}<small> bonne${c.score > 1 ? 's' : ''} réponse${c.score > 1 ? 's' : ''} en ${dureeTexte(c.duree)}</small>`}</div>
+    <p class="stats">${c.score} bonne${c.score > 1 ? 's' : ''} réponse${c.score > 1 ? 's' : ''} sur ${c.n} · ${nomParam(c)}${c.n ? ` · ${secondes(moyenne)} par calcul en moyenne` : ''}${c.mode === 'serie' && c.erreurs.length ? ` · dont ${c.erreurs.length * 5} s de pénalité` : ''}</p>
+    ${!record && ancien && !c.imposes ? `<p class="stats">Ton record : ${texteRecord(c.mode, ancien)}.</p>` : ''}
+    ${c.erreurs.length ? `<div><span class="label">Tes erreurs</span><ul class="erreurs">${c.erreurs.map(e =>
+      `<li><span class="barre">${esc(e.texte)}${e.lien || ' = '}${esc(e.donnee)}</span> → <b>${esc(e.texte)}${e.lien || ' = '}${esc(e.rep)}</b></li>`).join('')}</ul></div>` : ''}
+    ${lents.length ? `<div><span class="label">Les questions qui t'ont pris le plus de temps</span><div class="lents">${lents.map(t => `<span>${esc(t.texte)}${t.lien || ' = '}${esc(t.rep)} · ${secondes(t.ms)}</span>`).join('')}</div></div>` : ''}
+    ${suivant ? `<p class="fin-defi">Bravo, tu maîtrises le niveau ${c.niveau} ! Essaie le niveau ${c.niveau + 1}.</p>` : ''}
+    <p class="stats" id="m-fin-compte"></p>
+    <div class="panel-foot">
+      <button class="btn ghost" id="m-changer" type="button">${c.exo === 'tables' ? 'Changer les tables' : 'Changer de niveau'}</button>
+      ${c.erreurs.length ? '<button class="btn ghost" id="m-erreurs" type="button">Refaire mes erreurs</button>' : ''}
+      ${suivant ? `<button class="btn ghost" id="m-suivant" type="button">Niveau ${c.niveau + 1}</button>` : ''}
+      <button class="btn" id="m-encore" type="button">Recommencer</button>
+    </div>`;
+  $('m-jeu').hidden = true; fin.hidden = false;
+  $('m-changer').onclick = departCalculs;
+  $('m-encore').onclick = () => lancerCalculs(c);
+  if (c.erreurs.length) $('m-erreurs').onclick = () => lancerCalculs({ ...c, mode: 'serie' }, c.erreurs.map(({ donnee, debut, ...q }) => q));
+  if (suivant) $('m-suivant').onclick = () => lancerCalculs({ ...c, niveau: c.niveau + 1 });
+  $('m-encore').focus();
+  if (record || (c.n >= 10 && !c.erreurs.length)) confettis(160);
+  if (c.n === 0 || c.imposes) return;
+  enregistrerSerieEnLigne({
+    p_exercice: c.exo, p_niveau: c.exo !== 'tables' ? c.niveau : null, p_tables: c.exo === 'tables' ? c.tables : [],
+    p_mode: c.mode, p_duree_choisie: c.mode === 'rebours' ? c.duree : null,
+    p_score: c.score, p_longueur: c.n, p_duree_ms: duree,
+    p_erreurs: c.erreurs.map(e => ({ q: e.texte, r: e.donnee })),
+  }, 'enregistrer_maths').then(etat => {
+    const zone = $('m-fin-compte'); if (!zone) return;
+    if (etat === 'hors-ligne') zone.textContent = 'Mode hors ligne : ce résultat n\'est pas enregistré.';
+    else if (etat === 'ok') zone.textContent = 'Résultat enregistré dans ton compte.';
+    else if (etat === 'attente') zone.textContent = 'Pas de connexion : le résultat sera enregistré dans ton compte dès que possible.';
+    else if (etat === 'pas-active') zone.textContent = 'Les calculs ne sont pas encore enregistrés en ligne : ce résultat reste sur cet appareil.';
+  });
+}
+
+// Pavé de chiffres à l'écran (pas de clavier qui saute sur l'iPhone), et clavier de l'ordinateur
+['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'efface'].forEach(k => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  if (k === ',') { b.className = 'virgule cachee'; b.textContent = ','; b.setAttribute('aria-label', 'Virgule'); }
+  else if (k === 'efface') { b.className = 'efface'; b.textContent = '⌫'; b.setAttribute('aria-label', 'Effacer'); }
+  else b.textContent = k;
+  // pointerdown : plus rapide qu'un clic sur un écran tactile
+  b.onpointerdown = e => { e.preventDefault(); toucheCalcul(k); };
+  $('m-pave').appendChild(b);
+});
+document.addEventListener('keydown', e => {
+  if ($('m-jeu').hidden || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (/^[0-9]$/.test(e.key)) { e.preventDefault(); toucheCalcul(e.key); }
+  else if (e.key === ',' || e.key === '.') { e.preventDefault(); toucheCalcul(','); }
+  else if (e.key === 'Backspace') { e.preventDefault(); toucheCalcul('efface'); }
+});
+$('m-go').onclick = () => lancerCalculs(choix());
+$('m-abandon').onclick = () => { arreterCalculs(); departCalculs(); };
+
 // ---------- Clavier d'accents ----------
 ['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'û', 'ù'].forEach(c => {
   const b = document.createElement('button');
@@ -2063,4 +2621,6 @@ function initCompte() {
 
 initCompte();
 nouvelleSerie();
+if (matiere !== 'conj') departCalculs();
+montrerMatiere();
 </script>

@@ -24,3 +24,9 @@ Claude les met dans `supabase.json`, lance `python build.py` et pousse sur GitHu
   « La suppression du compte n'est pas encore activée sur le serveur ».
 - **Adresse de contact** : dans `educatio.html`, remplir `const CONTACT = '';` avec l'adresse
   e-mail à afficher dans la page Confidentialité, puis `python build.py`.
+
+## Maths (tables, calcul mental, nombres)
+
+- **Enregistrer les séries de calculs en ligne** : *SQL Editor* → *New query* → coller tout le fichier
+  `etape5-maths.sql` → *Run*. Tant que ce n'est pas fait, les onglets « Tables × », « Calcul mental » et « Nombres » marchent quand même :
+  les records restent sur l'appareil, et « Mon compte » affiche « Pas encore activé sur le serveur ».
