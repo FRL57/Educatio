@@ -30,3 +30,27 @@ Claude les met dans `supabase.json`, lance `python build.py` et pousse sur GitHu
 - **Enregistrer les séries de calculs en ligne** : *SQL Editor* → *New query* → coller tout le fichier
   `etape5-maths.sql` → *Run*. Tant que ce n'est pas fait, les onglets « Tables × », « Calcul mental » et « Nombres » marchent quand même :
   les records restent sur l'appareil, et « Mon compte » affiche « Pas encore activé sur le serveur ».
+
+## Série de jours, récompense et rappels (étape 6)
+
+**1. La série de jours** (obligatoire, 1 minute)
+- *SQL Editor* → *New query* → coller tout `etape6-serie-jours.sql` → *Run*.
+- Dès ce moment, la carte « 🔥 série de jours » apparaît dans l'appli, et l'**Espace parent**
+  (dans *Mon compte*) permet de choisir le nombre de journées d'affilée, le score moyen à obtenir, la récompense et le code parent.
+- *Code parent oublié* : *SQL Editor* →
+  `update serie_jours set code_parent = null where user_id = (select id from profils where pseudo = 'LE_PSEUDO');`
+  Le prochain enregistrement dans l'Espace parent choisira un nouveau code.
+
+**2. Les rappels** (notifications à 18 h et 20 h 30)
+1. *Database* → *Extensions* : activer **pg_cron** et **pg_net**.
+2. *Edge Functions* → *Secrets* : ouvrir le fichier `D:\Claude\Educatio-cle-privee-notifications.txt`
+   (créé par Claude, hors du dépôt Git) et créer les 3 secrets qu'il contient
+   (`VAPID_PUBLIQUE`, `VAPID_PRIVEE`, `VAPID_CONTACT` avec votre adresse e-mail).
+   Puis **supprimer ce fichier** : la clé privée n'est utile que dans Supabase.
+3. *Edge Functions* → *Deploy a new function* → *Via Editor* : nom **`rappels`**, coller tout
+   `supabase/functions/rappels/index.ts`, puis *Deploy*.
+   Dans les réglages de la fonction, **désactiver « Verify JWT »** (la fonction vérifie elle-même
+   qui l'appelle, et elle ne fait rien en dehors de 18 h et 20 h 30).
+4. *SQL Editor* → coller tout `etape6b-rappels-cron.sql` → *Run*.
+5. Sur l'iPhone : appli installée sur l'écran d'accueil (iOS 16.4 ou plus), *Mon compte* →
+   **Activer les rappels**, puis **M'envoyer un essai** pour vérifier.

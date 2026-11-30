@@ -304,6 +304,31 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
 .erreurs li { display: flex; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: var(--red-soft); border-radius: 12px; }
 .stats { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
 
+/* Série de jours */
+.serie-jours { gap: 10px; padding: 16px 18px; }
+.sj-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.sj-flamme { font-family: var(--font-display); font-size: 1.5rem; filter: grayscale(1); }
+.sj-flamme.allumee { filter: none; }
+.sj-flamme b { font-weight: 700; }
+.sj-flamme small { font-size: 1rem; color: var(--ink-soft); }
+.sj-jokers { font-family: var(--font-display); font-weight: 600; color: var(--ink-soft); }
+.sj-barre { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; }
+.sj-barre span { height: 12px; border-radius: 4px; background: var(--bg); border: 1.5px solid var(--line); }
+.sj-barre span.palier { border-color: var(--sun); }
+.sj-barre span.fait { background: var(--term); border-color: var(--term); }
+.sj-etat, .sj-alerte, .sj-fete { margin: 0; }
+.sj-etat .ok { color: var(--green); }
+.sj-alerte { padding: 8px 12px; border-radius: 12px; background: var(--sun-soft); }
+.sj-fete { padding: 12px 14px; border-radius: 14px; background: var(--green-soft); font-weight: 600; }
+.sj-fete.ratee { background: var(--accent-soft); font-weight: 400; }
+.sj-infos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: .92rem; }
+.sj-infos small { color: var(--ink-soft); }
+.sj-gagne { display: block; margin-top: 6px; font-weight: 700; color: var(--term); }
+.champ select { font: inherit; font-family: var(--font-body); font-weight: 400; font-size: 1rem; padding: 10px 14px; border-radius: 14px; border: 3px solid var(--line); background: var(--bg); color: var(--ink); }
+.rappels { display: grid; gap: 8px; }
+.rappels p { margin: 0; }
+.rappels .panel-foot { justify-content: flex-start; }
+
 /* Matières : conjugaison ou tables de multiplication */
 .matieres { justify-self: start; }
 .porte-fermee .matieres { display: none; }
@@ -404,6 +429,8 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
     <button type="button" data-matiere="mental">Calcul mental</button>
     <button type="button" data-matiere="nombres">Nombres</button>
   </nav>
+
+  <section class="panel serie-jours" id="serie-jours" hidden aria-live="polite"></section>
 
   <section class="panel" id="compte" hidden aria-live="polite"></section>
 
@@ -1590,7 +1617,7 @@ function finDeSerie() {
   }).then(etat => {
     const zone = $('fin-compte'); if (!zone) return;
     if (etat === 'hors-ligne') zone.textContent = 'Mode hors ligne : ce résultat n\'est pas enregistré.';
-    else if (etat === 'ok') zone.textContent = 'Résultat enregistré dans ton compte.';
+    else if (etat === 'ok') { zone.textContent = 'Résultat enregistré dans ton compte.'; apresSerie(zone, s, n); }
     else if (etat === 'attente') zone.textContent = 'Pas de connexion : le résultat sera enregistré dans ton compte dès que possible.';
     else if (sb) { zone.innerHTML = '<button type="button" class="lien" id="btn-fin-compte">Crée un compte</button> pour garder tes résultats et suivre tes progrès.'; $('btn-fin-compte').onclick = () => ouvrirCompte('inscription'); }
   });
@@ -1645,7 +1672,7 @@ function majBoutonCompte() {
 }
 
 async function chargerProfil() {
-  if (!session) { profil = null; amis = null; defis = null; majBoutonCompte(); majBoutonAmis(); return; }
+  if (!session) { profil = null; amis = null; defis = null; serieJours = null; majBoutonCompte(); majBoutonAmis(); rendreSerieJours(); return; }
   const { data, error } = await sb.from('profils').select('*').eq('id', session.user.id).maybeSingle();
   if (error) return;
   profil = data;
@@ -1653,7 +1680,7 @@ async function chargerProfil() {
   if (profil) for (const [k, n] of Object.entries(profil.fautes || {})) stats.fautes[k] = Math.max(stats.fautes[k] || 0, n);
   majBoutonCompte();
   rafraichirAmis();
-  envoyerEnAttente();
+  envoyerEnAttente().then(rafraichirSerieJours);
   if (!$('compte').hidden && vueCompte === 'profil') ouvrirCompte('profil');
 }
 
@@ -1662,13 +1689,14 @@ const VUES_ACCUEIL = ['connexion', 'inscription', 'oubli'];
 function afficherPorte(ouverte) {
   document.body.classList.toggle('porte-fermee', !ouverte);
   if (!ouverte) {
-    $('jeu').hidden = true; $('fin').hidden = true; $('reglages').hidden = true; $('maths').hidden = true;
+    $('jeu').hidden = true; $('fin').hidden = true; $('reglages').hidden = true; $('maths').hidden = true; $('serie-jours').hidden = true;
     arreterCalculs();
     if ($('compte').hidden || !VUES_ACCUEIL.includes(vueCompte)) ouvrirCompte('connexion');
     return;
   }
   if (vueCompte !== 'nouveau-mdp' && vueCompte !== 'profil') $('compte').hidden = true;
   montrerMatiere();
+  rendreSerieJours();
   if (matiere === 'conj' && $('fin').hidden && $('compte').hidden) $('answer').focus();
 }
 
@@ -1685,6 +1713,7 @@ function ouvrirCompte(vue) {
   if (vue === 'amis') { afficherAmis(c); return; }
   if (vue === 'defis') { afficherDefis(c); return; }
   if (vue === 'confidentialite') { afficherConfidentialite(c); return; }
+  if (vue === 'parent') { afficherParent(c); return; }
   const titre = session ? '<h2>Mon compte</h2>'
     : `<div class="accueil"><h2>Bienvenue sur Educatio !</h2>${annonceAccueil ? `<p class="hint msg-ok">${esc(annonceAccueil)}</p>` : ''}<p>Connecte-toi pour jouer, ou crée ton compte si c'est ta première fois.</p></div>`;
   annonceAccueil = '';
@@ -1793,6 +1822,7 @@ async function afficherProfil(c) {
       <div><b>${pct} %</b><span>de bonnes réponses</span></div>
       <div><b>${profil.record}</b><span>record d'affilée</span></div>
     </div>
+    <div class="rappels" id="rappels"></div>
     <div><span class="label">Calculs</span><ul class="historique" id="profil-maths"><li>Chargement…</li></ul></div>
     <div><span class="label">Mes dernières séries de conjugaison</span><ul class="historique" id="historique"><li>Chargement…</li></ul></div>
     <p class="stats">Ton code ami : <b class="code">${esc(profil.code_ami)}</b>. Donne-le à tes copains pour suivre vos progrès : <button type="button" class="lien" data-vue="amis">voir mes amis</button>.</p>
@@ -1802,6 +1832,7 @@ async function afficherProfil(c) {
     </div>
     <div class="pied-compte">
       <button type="button" class="lien" data-vue="confidentialite">Confidentialité</button>
+      <button type="button" class="lien" data-vue="parent">Espace parent</button>
       <button type="button" class="lien danger" id="btn-supprimer">Supprimer mon compte</button>
     </div>
     <div class="confirmer" id="confirmer-suppression" hidden>
@@ -1819,6 +1850,7 @@ async function afficherProfil(c) {
   $('btn-confirmer-suppression').onclick = supprimerCompte;
   $('btn-jouer').onclick = () => { $('compte').hidden = true; if (matiere === 'conj') $('answer').focus(); };
   c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
+  afficherRappels();
   const { data } = await sb.from('series').select('temps, score, longueur, exceptions, joue_le').order('joue_le', { ascending: false }).limit(5);
   const h = $('historique'); if (!h) return;
   h.innerHTML = data && data.length
@@ -1874,7 +1906,8 @@ function afficherConfidentialite(c) {
         <ul>
           <li>Ton <b>pseudo</b> et ton <b>e-mail</b>.</li>
           <li>Ton <b>mot de passe</b>, protégé : personne ne peut le lire.</li>
-          <li>Tes <b>résultats</b> : séries jouées, scores, temps, verbes et calculs ratés, ainsi que tes amis et tes défis.</li>
+          <li>Tes <b>résultats</b> : séries jouées, scores, temps, verbes et calculs ratés, ta série de jours, ainsi que tes amis et tes défis.</li>
+          <li>Si tu actives les <b>rappels</b> : l'adresse technique qui permet d'envoyer une notification à ton appareil.</li>
         </ul>
         <p>C'est tout : pas de nom, pas d'âge, pas d'adresse, pas de publicité. En mode hors ligne, rien n'est envoyé.</p></section>
       <section><h3>Qui les voit</h3>
@@ -2146,6 +2179,190 @@ async function terminerDefi() {
   await rafraichirDefis(); majBoutonAmis();
 }
 
+// ---------- Série de jours ----------
+// Un nombre de jours d'affilée choisi par le parent (30 par défaut), avec au moins une série
+// de 10 questions par jour (conjugaison ou maths). On peut en faire plusieurs : toutes comptent
+// dans la moyenne. Tout est compté par le serveur (etape6-serie-jours.sql) : l'appli affiche,
+// et propose les rappels.
+// Clé publique des notifications : build.py la remplit à partir de supabase.json
+const VAPID_PUBLIQUE = "BJuQrM3KOGjEIBrpT3Wn70ODVkevlVuLU0_Kijmn2QQegVvSwH0PA_sxVo8NbSume3xqCzzugwEeyXUNarfX8NU";
+let serieJours = null; // null : pas connecté, ou pas encore activé sur le serveur
+
+async function rafraichirSerieJours() {
+  if (!sb || !session || modeHorsLigne) { serieJours = null; rendreSerieJours(); return null; }
+  const { data, error } = await appel(sb.rpc('ma_serie_jours'));
+  serieJours = error ? null : data;
+  rendreSerieJours();
+  return serieJours;
+}
+
+function rendreSerieJours() {
+  const z = $('serie-jours'), s = serieJours;
+  z.hidden = !s || document.body.classList.contains('porte-fermee');
+  if (!s) return;
+  const segments = Array.from({ length: s.objectif }, (_, i) => `<span class="${i < s.jours ? 'fait' : ''}${(i + 1) % 10 === 0 && i + 1 < s.objectif ? ' palier' : ''}"></span>`).join('');
+  const etat = s.valide_aujourdhui ? '<b class="ok">✓ Journée validée !</b> Tu peux encore jouer : chaque série compte dans ta moyenne.'
+    : `Fais au moins une série de 10 questions aujourd'hui ${s.jours ? 'pour continuer ta série' : 'pour commencer ta série'}.`;
+  const alertes = [];
+  if (s.perdue) alertes.push(`Ta série de ${pluriel(s.perdue, 'jour')} s'est arrêtée. Une nouvelle série commence avec ta prochaine série de 10 questions !`);
+  if (s.jokers_utilises) alertes.push(`🛡️ ${s.jokers_utilises > 1 ? `${s.jokers_utilises} jokers ont` : 'Un joker a'} sauvé ta série.`);
+  // Une série terminée ces 3 derniers jours : on la fête
+  const t = s.terminee, fete = t && Date.now() - new Date(t.le + 'T12:00') < 3 * 86400000;
+  const palier = (Math.floor(s.jours / 10) + 1) * 10, prochainJoker = palier < s.objectif ? palier : null;
+  z.innerHTML = `${fete ? (t.reussie
+      ? `<p class="sj-fete">🏆 Tu as réussi tes ${t.objectif} jours avec ${t.moyenne} % de moyenne !${t.recompense ? ` Tu as gagné : ${esc(t.recompense)} 🎁` : ''}</p>`
+      : `<p class="sj-fete ratee">Bravo, tu as tenu ${t.objectif} jours ! Mais ta moyenne (${t.moyenne} %) n'a pas atteint ${t.seuil} %. Nouvelle série, nouvelle chance !</p>`) : ''}
+    <div class="sj-tete">
+      <span class="sj-flamme ${s.jours ? 'allumee' : ''}">🔥 <b>${pluriel(s.jours, 'jour')}</b><small> / ${s.objectif}</small></span>
+      <span class="sj-jokers" title="Un joker sauve ta série si tu manques un jour">${s.jokers ? `${'🛡️'.repeat(s.jokers)} ${pluriel(s.jokers, 'joker')}` : prochainJoker ? `Un joker au ${prochainJoker}e jour` : ''}</span>
+    </div>
+    <div class="sj-barre" aria-hidden="true" style="grid-template-columns: repeat(${Math.min(s.objectif, 30)}, 1fr)">${segments}</div>
+    <p class="sj-etat">${etat}</p>
+    ${alertes.map(a => `<p class="sj-alerte">${a}</p>`).join('')}
+    <div class="sj-infos">
+      <span>Moyenne de ta série : <b>${s.moyenne == null ? '—' : s.moyenne + ' %'}</b> <small>(objectif ${s.seuil} %)</small></span>
+      ${s.recompense ? `<span>🎁 ${esc(s.recompense)}</span>` : ''}
+    </div>`;
+  if (fete && t.reussie) {
+    const cle = 'educatio-fete-' + t.le;
+    try { if (!localStorage.getItem(cle)) { localStorage.setItem(cle, '1'); confettis(250); } } catch (e) {}
+  }
+}
+
+// À la fin d'une série enregistrée : son score, la moyenne de la série de jours, et la journée validée ou non
+async function apresSerie(zone, score, longueur) {
+  if (!zone) return;
+  const avant = serieJours, s = await rafraichirSerieJours();
+  if (!s) return;
+  const pct = Math.round(100 * score / longueur), lignes = [];
+  if (longueur < 10) {
+    lignes.push(`Ton score : <b>${pct} %</b>. Cette série est trop courte pour compter dans ta série de jours : il faut au moins 10 questions.`);
+  } else {
+    const nouveau = !(avant && avant.valide_aujourdhui) && s.valide_aujourdhui;
+    // Validée et remise à 0 le même jour : c'était la dernière journée
+    const finie = nouveau && s.jours === 0 && s.terminee;
+    const joker = nouveau && s.jours % 10 === 0 && s.jours > 0 && s.jours < s.objectif;
+    if (finie) lignes.push(`🏆 ${s.terminee.objectif} jours d'affilée : tu as terminé ta série !`);
+    else if (nouveau) lignes.push(`🔥 Journée validée : ta série passe à ${pluriel(s.jours, 'jour')} sur ${s.objectif} !${joker ? ' Tu gagnes un joker 🛡️' : ''}`);
+    const moyenne = finie ? s.terminee.moyenne : s.moyenne;
+    lignes.push(`Ton score : <b>${pct} %</b> · ${finie ? 'moyenne finale' : 'moyenne de ta série'} : <b>${moyenne == null ? pct : moyenne} %</b> <small>(objectif ${finie ? s.terminee.seuil : s.seuil} %)</small>`);
+    if (joker || (finie && s.terminee.reussie)) confettis(200);
+  }
+  zone.insertAdjacentHTML('beforeend', lignes.map(l => `<span class="sj-gagne">${l}</span>`).join(''));
+}
+
+// Espace parent : récompense et moyenne à atteindre, protégées par un code
+async function afficherParent(c) {
+  const s = serieJours || await rafraichirSerieJours();
+  const retour = '<button type="button" class="lien" data-vue="profil">Retour</button>';
+  if (!s) {
+    c.innerHTML = `<h2>Espace parent</h2><p class="stats">La série de jours n'est pas encore activée sur le serveur.</p><div class="panel-foot">${retour}</div>`;
+    c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
+    return;
+  }
+  const premiere = !s.code_parent;
+  const code = (id, libelle, aide = '') => `<label class="champ">${libelle}<input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="off">${aide}</label>`;
+  c.innerHTML = `<h2>Espace parent</h2>
+    <p class="stats">Choisissez combien de journées d'affilée votre enfant doit tenir, le score moyen à obtenir et la récompense. ${premiere
+      ? 'Choisissez d\'abord un code parent de 4 à 6 chiffres : il sera demandé pour toute modification. Ne le donnez pas à votre enfant.'
+      : 'Ces réglages sont protégés par votre code parent.'}</p>
+    <form class="formulaire" id="f-parent" novalidate>
+      <label class="champ">Nombre de journées d'affilée<select id="p-objectif">${[...new Set([5, 7, 10, 14, 15, 20, 21, 30, 45, 60, 90, s.objectif])].sort((a, b) => a - b).map(v => `<option value="${v}" ${v === s.objectif ? 'selected' : ''}>${v} jours</option>`).join('')}</select>
+        <small>Au moins une série de 10 questions par jour. Un joker tous les 10 jours permet de manquer une journée.</small></label>
+      <label class="champ">Récompense au bout de la série<input id="p-recompense" type="text" maxlength="120" value="${esc(s.recompense || '')}" placeholder="Ex. : une sortie au cinéma">
+        <small>Votre enfant la voit pendant toute sa série.</small></label>
+      <label class="champ">Score moyen à obtenir<select id="p-seuil">${[50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100].map(v => `<option value="${v}" ${v === s.seuil ? 'selected' : ''}>${v} %</option>`).join('')}</select>
+        <small>Moyenne des scores de toutes les séries jouées pendant la série de jours (plusieurs par jour possibles). Votre enfant la voit à la fin de chaque série.</small></label>
+      ${premiere ? code('p-code', 'Choisissez un code parent') + code('p-code2', 'Code parent, encore une fois')
+        : code('p-code', 'Code parent') + code('p-nouveau', 'Nouveau code', '<small>Seulement pour changer de code.</small>')}
+      <p class="hint" id="c-msg"></p>
+      <div class="panel-foot">${retour}<button class="btn" type="submit">Enregistrer</button></div>
+    </form>
+    <div><span class="label">Séries de jours terminées</span><ul class="historique" id="p-historique"><li>Chargement…</li></ul></div>
+    <p class="stats">Code parent oublié ? Il peut être effacé depuis Supabase (voir le fichier MISE-EN-ROUTE.md du projet).</p>`;
+  c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
+  $('f-parent').onsubmit = async e => {
+    e.preventDefault();
+    const codeP = $('p-code').value.trim();
+    if (!/^[0-9]{4,6}$/.test(codeP)) return msgCompte('Le code parent fait de 4 à 6 chiffres.');
+    if (premiere && codeP !== $('p-code2').value.trim()) return msgCompte('Les deux codes ne sont pas pareils.');
+    const nouveau = premiere ? '' : $('p-nouveau').value.trim();
+    if (nouveau && !/^[0-9]{4,6}$/.test(nouveau)) return msgCompte('Le nouveau code fait de 4 à 6 chiffres.');
+    msgCompte('Enregistrement…', true);
+    const { data, error } = await appel(sb.rpc('regler_parent', { p_code: codeP, p_nouveau_code: nouveau, p_recompense: valeur('p-recompense'), p_seuil: +$('p-seuil').value, p_objectif: +$('p-objectif').value }));
+    if (error) return msgCompte(messageErreur(error));
+    const textes = { ok: 'Réglages enregistrés !', mauvais_code: 'Code parent incorrect.', bloque: 'Trop de codes faux : réessayez dans une heure.',
+      code_invalide: 'Le code parent fait de 4 à 6 chiffres.', reglage_invalide: 'Réglage invalide.' };
+    if (data !== 'ok') return msgCompte(textes[data] || 'Ça n\'a pas marché, réessayez.');
+    await rafraichirSerieJours();
+    afficherParent(c);
+    setTimeout(() => msgCompte(textes.ok, true), 0);
+  };
+  const { data } = await appel(sb.from('series_jours_terminees').select('fini_le, moyenne, seuil, objectif, reussie, recompense').order('fini_le', { ascending: false }).limit(10));
+  const h = $('p-historique'); if (!h) return;
+  h.innerHTML = data && data.length ? data.map(t => `<li><span>${new Date(t.fini_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+      <span>${t.objectif} jours · ${t.reussie ? `🏆 réussie${t.recompense ? ` · ${esc(t.recompense)}` : ''}` : `objectif de ${t.seuil} % pas atteint`}</span><b>${t.moyenne} %</b></li>`).join('')
+    : '<li>Pas encore de série de jours terminée.</li>';
+}
+
+// ---------- Rappels (notifications) ----------
+// Sur iPhone, il faut iOS 16.4 ou plus, et l'appli installée sur l'écran d'accueil.
+const surIPhone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const appliInstallee = () => window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+function octetsCle(b64) {
+  const s = atob((b64 + '='.repeat((4 - b64.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(s, c => c.charCodeAt(0));
+}
+async function etatRappels() {
+  if (!VAPID_PUBLIQUE) return 'pas-configure';
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return surIPhone && !appliInstallee() ? 'installer' : 'impossible';
+  if (Notification.permission === 'denied') return 'refuse';
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) return 'impossible';
+  return (await reg.pushManager.getSubscription()) ? 'actif' : 'inactif';
+}
+async function afficherRappels() {
+  const z = $('rappels'); if (!z) return;
+  const etat = await etatRappels();
+  const textes = {
+    'pas-configure': 'Les rappels ne sont pas encore activés sur le serveur.',
+    installer: 'Pour recevoir les rappels, installe d\'abord l\'appli : dans Safari, touche Partager, puis « Sur l\'écran d\'accueil ». Ouvre ensuite Educatio depuis son icône.',
+    impossible: 'Cet appareil ou ce navigateur ne peut pas recevoir de rappels.',
+    refuse: 'Les notifications sont bloquées. Pour les autoriser : Réglages de l\'iPhone → Notifications → Educatio.',
+    actif: '🔔 Rappels activés sur cet appareil : à 18 h et à 20 h 30, si ta journée n\'est pas encore validée.',
+    inactif: 'Reçois un rappel à 18 h et à 20 h 30 si tu n\'as pas encore validé ta journée.',
+  };
+  z.innerHTML = `<span class="label">Rappels de ta série</span><p>${textes[etat]}</p>
+    ${etat === 'inactif' ? '<div class="panel-foot"><button class="btn" type="button" id="btn-rappels-on">Activer les rappels</button></div>' : ''}
+    ${etat === 'actif' ? '<div class="panel-foot"><button class="btn ghost" type="button" id="btn-rappels-essai">M\'envoyer un essai</button><button class="lien" type="button" id="btn-rappels-off">Désactiver</button></div>' : ''}
+    <p class="hint" id="r-msg"></p>`;
+  const msg = (t, ok = false) => { const m = $('r-msg'); if (m) { m.textContent = t; m.className = 'hint' + (ok ? ' msg-ok' : ''); } };
+  if ($('btn-rappels-on')) $('btn-rappels-on').onclick = async () => {
+    // Sur iPhone, la demande d'autorisation doit partir directement de l'appui sur le bouton
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') { afficherRappels(); return; }
+    msg('Activation…', true);
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const ab = (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octetsCle(VAPID_PUBLIQUE) })).toJSON();
+      const { error } = await appel(sb.rpc('enregistrer_abonnement', { p_endpoint: ab.endpoint, p_p256dh: ab.keys.p256dh, p_auth: ab.keys.auth }));
+      if (error) return msg(messageErreur(error));
+      await afficherRappels();
+    } catch (e) { msg(messageErreur(e)); }
+  };
+  if ($('btn-rappels-off')) $('btn-rappels-off').onclick = async () => {
+    const reg = await navigator.serviceWorker.getRegistration(), ab = reg && await reg.pushManager.getSubscription();
+    if (ab) { await appel(sb.rpc('supprimer_abonnement', { p_endpoint: ab.endpoint })); await ab.unsubscribe(); }
+    afficherRappels();
+  };
+  if ($('btn-rappels-essai')) $('btn-rappels-essai').onclick = async () => {
+    msg('Envoi…', true);
+    const { data, error } = await appel(sb.functions.invoke('rappels', { body: { essai: true } }));
+    if (error) return msg('L\'envoi n\'a pas marché : la fonction « rappels » est-elle déployée sur le serveur ?');
+    msg(data && data.envoye ? 'Envoyé ! La notification devrait arriver dans quelques secondes.' : 'Aucun appareil trouvé : désactive puis réactive les rappels.', !!(data && data.envoye));
+  };
+}
+
 // Enregistrement des séries ; sans réseau, elles attendent dans le téléphone
 async function appel(requete) { try { return await requete; } catch (e) { return { error: e }; } }
 function lireAttente() { try { return JSON.parse(localStorage.getItem(ATTENTE) || '[]'); } catch (e) { return []; } }
@@ -2193,7 +2410,7 @@ function initCompte() {
     ouvrirCompte(aJouer() ? 'defis' : 'amis');
   };
   // Quand on revient sur l'appli, on regarde s'il y a de nouvelles demandes
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && session) rafraichirAmis(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && session) { rafraichirAmis(); rafraichirSerieJours(); } });
   majBoutonCompte();
   if (!sb) return;
   // En attendant de savoir si un compte est déjà connecté, on ne montre pas le jeu
@@ -2604,7 +2821,7 @@ function finCalculs() {
   }, 'enregistrer_maths').then(etat => {
     const zone = $('m-fin-compte'); if (!zone) return;
     if (etat === 'hors-ligne') zone.textContent = 'Mode hors ligne : ce résultat n\'est pas enregistré.';
-    else if (etat === 'ok') zone.textContent = 'Résultat enregistré dans ton compte.';
+    else if (etat === 'ok') { zone.textContent = 'Résultat enregistré dans ton compte.'; apresSerie(zone, c.score, c.n); }
     else if (etat === 'attente') zone.textContent = 'Pas de connexion : le résultat sera enregistré dans ton compte dès que possible.';
     else if (etat === 'pas-active') zone.textContent = 'Les calculs ne sont pas encore enregistrés en ligne : ce résultat reste sur cet appareil.';
   });

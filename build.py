@@ -21,6 +21,11 @@ if CONFIG.exists():
     vide = "const SUPABASE_URL = '', SUPABASE_CLE = '';"
     assert vide in SOURCE, "configuration Supabase introuvable dans educatio.html"
     SOURCE = SOURCE.replace(vide, f"const SUPABASE_URL = {json.dumps(cfg['url'])}, SUPABASE_CLE = {json.dumps(cfg['cle'])};")
+    # Rappels : la clé publique des notifications (la clé privée reste dans les secrets de Supabase)
+    if cfg.get("vapid"):
+        vide = "const VAPID_PUBLIQUE = '';"
+        assert vide in SOURCE, "clé des notifications introuvable dans educatio.html"
+        SOURCE = SOURCE.replace(vide, f"const VAPID_PUBLIQUE = {json.dumps(cfg['vapid'])};")
 
 TETE = """<!doctype html>
 <html lang="fr">

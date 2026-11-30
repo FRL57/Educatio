@@ -13,6 +13,23 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
+// Rappels de la série de jours (envoyés par la fonction serveur « rappels »)
+self.addEventListener('push', e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(m.title || 'Educatio', {
+    body: m.body || 'Fais ta série du jour !', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'serie-jours',
+  }));
+});
+// Toucher la notification ouvre l'appli (ou la remet devant si elle est déjà ouverte)
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(fenetres => {
+    const f = fenetres.find(c => 'focus' in c);
+    return f ? f.focus() : self.clients.openWindow('./');
+  }));
+});
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
