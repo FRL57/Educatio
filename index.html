@@ -392,6 +392,70 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
   .matieres button { padding: 8px 6px; }
   .pave button { height: 58px; }
 }
+/* Famille : comptes parent et enfant, séries à faire */
+.hors-ligne #btn-famille { display: none !important; }
+.champ select { font: inherit; font-family: var(--font-body); font-weight: 400; font-size: 1rem; width: 100%; min-width: 0; padding: 10px 14px; border-radius: 14px; border: 3px solid var(--line); background: var(--bg); color: var(--ink); }
+.champ select:focus { border-color: var(--accent); outline: none; }
+.type-compte .options { margin-bottom: 4px; }
+.type-compte small { color: var(--ink-soft); font-size: .85rem; }
+.liste-enfants { display: grid; gap: 12px; }
+.carte-enfant { display: grid; gap: 8px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 18px; border: 3px solid var(--line); border-left: 8px solid var(--accent);
+  background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 4px 0 var(--line); }
+.carte-enfant:hover, .carte-enfant:focus-visible { border-color: var(--accent); }
+.ce-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.ce-tete b { font-family: var(--font-display); font-size: 1.35rem; }
+.ce-tete .sj-flamme { font-size: 1.15rem; }
+.ce-infos { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; color: var(--ink-soft); }
+.ce-infos b { color: var(--ink); }
+.ce-infos b.ok { color: var(--green); }
+.ce-devoirs { color: var(--term); font-weight: 600; }
+.ajout-enfant { border: 3px dashed var(--line); border-radius: 18px; padding: 12px 16px; }
+.ajout-enfant > summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+.ajout-enfant[open] > summary { margin-bottom: 12px; }
+.deux-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.deux-choix section, .bloc-reglage, .bloc-serie { display: grid; gap: 10px; align-content: start; padding: 14px 16px; border-radius: 16px; background: var(--bg); }
+.deux-choix h3, .bloc-reglage h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; }
+.deux-choix .panel-foot, .bloc-reglage .panel-foot { justify-content: flex-start; }
+.bloc-reglage .champ input, .bloc-reglage .champ select, .deux-choix .champ input { background: var(--surface); }
+.bloc-serie .sj-barre span { background: var(--surface); }
+.bloc-serie .sj-barre span.fait { background: var(--term); }
+.tete-enfant { display: grid; gap: 2px; justify-items: start; }
+.vue-enfant { display: grid; gap: 16px; }
+.histo { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.histo > li > details, .histo .h-ligne { border-radius: 12px; background: var(--bg); }
+.histo summary, .histo .h-ligne { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 8px 12px; }
+.histo summary { cursor: pointer; list-style: none; }
+.histo summary::-webkit-details-marker { display: none; }
+.histo summary::before { content: '▸'; color: var(--accent); }
+.histo details[open] summary::before { content: '▾'; }
+.histo .h-ligne::before { content: '•'; color: var(--line); }
+.histo details .erreurs { padding: 0 10px 10px; }
+.h-date { color: var(--ink-soft); font-size: .85rem; min-width: 8.5em; }
+.h-quoi { flex: 1 1 200px; }
+.h-score { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.h-score.bien { color: var(--green); }
+.h-score.faible { color: var(--red); }
+.h-nb { color: var(--ink-soft); font-size: .85rem; }
+.devoirs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.devoir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 14px; border-radius: 14px; background: var(--bg); border-left: 6px solid var(--sun); }
+.devoir.fait { border-left-color: var(--green); }
+.d-texte { display: grid; gap: 2px; flex: 1 1 240px; }
+.d-texte small { color: var(--ink-soft); }
+.d-note { font-style: italic; }
+.d-bas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.d-etat { font-weight: 600; font-size: .92rem; color: var(--ink-soft); }
+.d-etat.ok { color: var(--green); }
+.d-etat.retard { color: var(--red); }
+.formulaire.large { max-width: none; }
+.d-param { display: grid; gap: 14px; }
+.a-faire { gap: 12px; padding: 16px 18px; }
+.af-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.panel .af-tete h2 { font-size: 1.3rem; }
+.fin-defi.reussie { background: var(--green-soft); }
+.famille-bloc { display: grid; gap: 8px; }
+.famille-bloc .stats { margin: 0; }
+.profil-parent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; border-radius: 16px; background: var(--accent-soft); }
+.profil-parent p { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .feedback { animation: pop .3s cubic-bezier(.3, 1.5, .6, 1); }
   .ok .verdict { animation: hop .5s ease-out; }
@@ -417,6 +481,7 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
     <div class="actions-tete">
       <span class="pill pill-hl">Hors ligne</span>
       <button class="btn ghost" id="btn-quitter-hl" type="button">Me connecter</button>
+      <button class="btn ghost" id="btn-famille" type="button" hidden>Mes enfants</button>
       <button class="btn ghost" id="btn-amis" type="button" hidden>Amis<span class="pastille" id="nb-demandes" hidden>0</span></button>
       <button class="btn ghost" id="btn-compte" type="button" hidden>Mon compte</button>
       <button class="btn ghost" id="btn-reglages" type="button">Réglages</button>
@@ -431,6 +496,8 @@ legend { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; 
   </nav>
 
   <section class="panel serie-jours" id="serie-jours" hidden aria-live="polite"></section>
+
+  <section class="panel a-faire" id="a-faire" hidden aria-live="polite"></section>
 
   <section class="panel" id="compte" hidden aria-live="polite"></section>
 
@@ -1332,11 +1399,12 @@ function creerItem(verbe, p, temps) {
   return { verbe, p, temps, sujet, nom, genre };
 }
 
-function nouvelleSerie(items, defi = null) {
+function nouvelleSerie(items, defi = null, devoir = null) {
   serie = { longueur: items ? items.length : reglages.longueur, imposes: items || null, n: 0, resultats: [], erreurs: [], rappels: [], score: 0, streak: 0, tempsJoues: new Set(),
-    defi, debut: Date.now() };
-  $('pill-defi').hidden = !defi;
+    defi, devoir, debut: Date.now() };
+  $('pill-defi').hidden = !defi && !devoir;
   if (defi) $('pill-defi').textContent = defi.adversaires.length ? `Défi contre ${defi.adversaires.join(', ')}` : 'Défi';
+  if (devoir) $('pill-defi').textContent = `📌 Série à faire · ${devoir.seuil} % à obtenir`;
   $('fin').hidden = true; $('jeu').hidden = document.body.classList.contains('porte-fermee') || matiere !== 'conj';
   questionSuivante();
 }
@@ -1598,6 +1666,7 @@ function finDeSerie() {
     ${modeHorsLigne ? '' : `<p class="stats">Depuis le début : ${stats.bonnes} bonnes réponses sur ${stats.total} · record de ${stats.record} bonnes réponses d'affilée.</p>`}
     <p class="stats" id="fin-compte"></p>
     ${serie.defi ? '<p class="fin-defi" id="fin-defi">Enregistrement du défi…</p>' : ''}
+    ${serie.devoir ? '<p class="fin-defi" id="fin-devoir">Enregistrement de la série à faire…</p>' : ''}
     <div class="panel-foot">
       ${serie.erreurs.length ? '<button class="btn ghost" id="btn-erreurs" type="button">Refaire mes erreurs</button>' : ''}
       <button class="btn" id="btn-nouvelle" type="button">Nouvelle série</button>
@@ -1611,9 +1680,12 @@ function finDeSerie() {
   $('btn-nouvelle').focus();
   if (nbEtoiles >= 2) confettis(160);
   if (serie.defi) terminerDefi();
+  // Les erreurs gardent aussi le sujet, la réponse donnée et la bonne réponse (visibles par les parents liés)
+  const erreurs = serie.erreurs.map(e => ({ v: e.item.verbe.inf, p: e.item.p, t: e.item.temps, s: e.item.sujet, r: e.rep, b: e.bonne }));
+  if (serie.devoir && !modeHorsLigne && session) finirDevoir(serie.devoir, s, n, erreurs, 'fin-devoir');
   enregistrerSerieEnLigne({
-    p_temps: [...serie.tempsJoues], p_exceptions: !!reglages.exceptions && !serie.imposes, p_score: s, p_longueur: n,
-    p_record: stats.record, p_erreurs: serie.erreurs.map(e => ({ v: e.item.verbe.inf, p: e.item.p, t: e.item.temps })), p_fautes: stats.fautes,
+    p_temps: [...serie.tempsJoues], p_exceptions: serie.devoir ? !!(serie.devoir.reglages || {}).exceptions : !!reglages.exceptions && !serie.imposes, p_score: s, p_longueur: n,
+    p_record: stats.record, p_erreurs: erreurs, p_fautes: stats.fautes,
   }).then(etat => {
     const zone = $('fin-compte'); if (!zone) return;
     if (etat === 'hors-ligne') zone.textContent = 'Mode hors ligne : ce résultat n\'est pas enregistré.';
@@ -1645,6 +1717,9 @@ function messageErreur(e) {
   if (/deja_joue/i.test(m)) return 'Tu as déjà joué ce défi : ton premier score compte.';
   if (/defi_termine/i.test(m)) return 'Ce défi est terminé : il durait 7 jours.';
   if (/trop_essais/i.test(m)) return 'Trop d\'essais ratés avec ce pseudo : attends 15 minutes, ou connecte-toi avec ton e-mail.';
+  if (/Could not find the function.*(mes_enfants|code_famille|mes_parents|devoir|historique|amis_enfant|regler_serie_enfant|delier_enfant)/i.test(m)) return 'Les comptes parent ne sont pas encore activés sur le serveur (étape 7).';
+  if (/pas_parent/i.test(m)) return 'Seul un parent lié à ce compte peut faire cela.';
+  if (/trop_devoirs/i.test(m)) return 'Il y a déjà 40 séries à faire pour cet enfant : supprimez-en d\'abord.';
   if (/email_pour_connexion|PGRST202/i.test(m)) return 'La connexion avec le pseudo n\'est pas encore activée : connecte-toi avec ton e-mail.';
   if (/Email not confirmed/i.test(m)) return 'Ton adresse e-mail n\'est pas encore confirmée : clique sur le lien reçu par e-mail.';
   if (/already registered/i.test(m)) return 'Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.';
@@ -1665,6 +1740,7 @@ function msgCompte(texte, ok = false) {
 
 function majBoutonCompte() {
   const b = $('btn-compte');
+  majBoutonFamille();
   if (!sb) { b.hidden = true; return; }
   b.hidden = false;
   b.textContent = profil ? profil.pseudo : 'Mon compte';
@@ -1672,7 +1748,7 @@ function majBoutonCompte() {
 }
 
 async function chargerProfil() {
-  if (!session) { profil = null; amis = null; defis = null; serieJours = null; majBoutonCompte(); majBoutonAmis(); rendreSerieJours(); return; }
+  if (!session) { profil = null; amis = null; defis = null; serieJours = null; mesDevoirs = null; enfants = null; enfantChoisi = null; majBoutonCompte(); majBoutonAmis(); rendreSerieJours(); rendreDevoirs(); return; }
   const { data, error } = await sb.from('profils').select('*').eq('id', session.user.id).maybeSingle();
   if (error) return;
   profil = data;
@@ -1680,8 +1756,14 @@ async function chargerProfil() {
   if (profil) for (const [k, n] of Object.entries(profil.fautes || {})) stats.fautes[k] = Math.max(stats.fautes[k] || 0, n);
   majBoutonCompte();
   rafraichirAmis();
-  envoyerEnAttente().then(rafraichirSerieJours);
+  envoyerEnAttente().then(() => { rafraichirSerieJours(); rafraichirDevoirs(); });
   if (!$('compte').hidden && vueCompte === 'profil') ouvrirCompte('profil');
+  // Un parent qui vient de se connecter et n'a encore aucun enfant lié arrive sur « Mes enfants »
+  if (estParent() && !familleProposee) {
+    familleProposee = true;
+    const l = await rafraichirEnfants();
+    if (l && !l.length && $('compte').hidden) ouvrirCompte('famille');
+  }
 }
 
 // Sans compte connecté, l'appli s'ouvre sur la connexion : on ne joue qu'une fois connecté
@@ -1689,7 +1771,7 @@ const VUES_ACCUEIL = ['connexion', 'inscription', 'oubli'];
 function afficherPorte(ouverte) {
   document.body.classList.toggle('porte-fermee', !ouverte);
   if (!ouverte) {
-    $('jeu').hidden = true; $('fin').hidden = true; $('reglages').hidden = true; $('maths').hidden = true; $('serie-jours').hidden = true;
+    $('jeu').hidden = true; $('fin').hidden = true; $('reglages').hidden = true; $('maths').hidden = true; $('serie-jours').hidden = true; $('a-faire').hidden = true;
     arreterCalculs();
     if ($('compte').hidden || !VUES_ACCUEIL.includes(vueCompte)) ouvrirCompte('connexion');
     return;
@@ -1697,6 +1779,7 @@ function afficherPorte(ouverte) {
   if (vueCompte !== 'nouveau-mdp' && vueCompte !== 'profil') $('compte').hidden = true;
   montrerMatiere();
   rendreSerieJours();
+  rendreDevoirs();
   if (matiere === 'conj' && $('fin').hidden && $('compte').hidden) $('answer').focus();
 }
 
@@ -1714,6 +1797,8 @@ function ouvrirCompte(vue) {
   if (vue === 'defis') { afficherDefis(c); return; }
   if (vue === 'confidentialite') { afficherConfidentialite(c); return; }
   if (vue === 'parent') { afficherParent(c); return; }
+  if (vue === 'famille') { afficherFamille(c); return; }
+  if (vue === 'enfant') { afficherEnfant(c); return; }
   const titre = session ? '<h2>Mon compte</h2>'
     : `<div class="accueil"><h2>Bienvenue sur Educatio !</h2>${annonceAccueil ? `<p class="hint msg-ok">${esc(annonceAccueil)}</p>` : ''}<p>Connecte-toi pour jouer, ou crée ton compte si c'est ta première fois.</p></div>`;
   annonceAccueil = '';
@@ -1726,13 +1811,19 @@ function ouvrirCompte(vue) {
     </form>`;
   if (vue === 'inscription') c.innerHTML = `${titre}${onglets}
     <form class="formulaire" id="f-compte" novalidate>
+      <fieldset class="type-compte"><legend>Ce compte est pour</legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="c-type" value="enfant" checked> Un élève</label>
+          <label class="opt"><input type="radio" name="c-type" value="parent"> Un parent</label>
+        </div>
+        <small id="c-type-aide">${AIDES_TYPE.enfant}</small></fieldset>
       <label class="champ">Pseudo<input id="c-pseudo" type="text" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false">
         <small>De 3 à 20 caractères : lettres sans accents, chiffres, - ou _. C'est le seul nom que les autres verront.</small></label>
       <label class="champ">E-mail<input id="c-email" type="email" autocomplete="email" inputmode="email" autocapitalize="off">
         <small>Il sert seulement à te connecter et à retrouver ton mot de passe. Personne d'autre ne le voit.</small></label>
       <label class="champ">Mot de passe<input id="c-mdp" type="password" autocomplete="new-password"><small>Au moins 8 caractères.</small></label>
       <label class="champ">Mot de passe, encore une fois<input id="c-mdp2" type="password" autocomplete="new-password"></label>
-      <label class="case"><input id="c-parent" type="checkbox"> <span>Un de mes parents est d'accord pour que je crée ce compte.</span></label>
+      <label class="case"><input id="c-parent" type="checkbox"> <span id="c-parent-texte">${ACCORDS_TYPE.enfant}</span></label>
       <p class="hint" id="c-msg"></p>
       <div class="panel-foot"><button class="btn" type="submit">Créer mon compte</button></div>
     </form>`;
@@ -1758,9 +1849,25 @@ function ouvrirCompte(vue) {
     $('btn-hors-ligne').onclick = entrerHorsLigne;
   }
   c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
+  c.querySelectorAll('[name="c-type"]').forEach(r => r.onchange = () => {
+    const type = typeChoisi();
+    $('c-type-aide').textContent = AIDES_TYPE[type];
+    $('c-parent-texte').textContent = ACCORDS_TYPE[type];
+  });
   $('f-compte').onsubmit = e => { e.preventDefault(); ACTIONS_COMPTE[vue](); };
   const premier = c.querySelector('input'); if (premier) premier.focus();
 }
+
+// Inscription : un compte élève ou un compte parent
+const AIDES_TYPE = {
+  enfant: 'Ton parent peut aussi créer ton compte depuis son compte parent : dans ce cas, tu n\'as pas besoin d\'e-mail.',
+  parent: 'Un compte parent suit les résultats de ses enfants, règle leur série de jours et leur donne des séries à faire. Vous pouvez aussi jouer. Si votre adresse sert déjà au compte de votre enfant, utilisez-en une autre (avec Gmail, par exemple prenom+parent@gmail.com).',
+};
+const ACCORDS_TYPE = {
+  enfant: 'Un de mes parents est d\'accord pour que je crée ce compte.',
+  parent: 'Je suis le parent ou le responsable légal d\'un enfant qui utilise Educatio.',
+};
+const typeChoisi = () => (document.querySelector('[name="c-type"]:checked') || { value: 'enfant' }).value;
 
 const ACTIONS_COMPTE = {
   async connexion() {
@@ -1785,12 +1892,13 @@ const ACTIONS_COMPTE = {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msgCompte('Cette adresse e-mail n\'est pas valide.');
     if (password.length < 8) return msgCompte('Le mot de passe doit faire au moins 8 caractères.');
     if (password !== $('c-mdp2').value) return msgCompte('Les deux mots de passe ne sont pas pareils.');
-    if (!$('c-parent').checked) return msgCompte('Demande d\'abord à un de tes parents s\'il est d\'accord, puis coche la case.');
+    const type = typeChoisi();
+    if (!$('c-parent').checked) return msgCompte(type === 'parent' ? 'Cochez la case pour confirmer que vous êtes parent ou responsable légal.' : 'Demande d\'abord à un de tes parents s\'il est d\'accord, puis coche la case.');
     msgCompte('Création du compte…', true);
     const { data: libre, error: e1 } = await sb.rpc('pseudo_disponible', { p: pseudo });
     if (e1) return msgCompte(messageErreur(e1));
     if (!libre) return msgCompte('Ce pseudo est déjà pris : choisis-en un autre.');
-    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { pseudo }, emailRedirectTo: lienRetour() } });
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { pseudo, type }, emailRedirectTo: lienRetour() } });
     if (error) return msgCompte(messageErreur(error));
     if (!data.session) msgCompte(`Presque fini ! Un e-mail a été envoyé à ${email}. Clique sur le lien qu'il contient pour activer ton compte, puis connecte-toi.`, true);
   },
@@ -1815,7 +1923,7 @@ const ACTIONS_COMPTE = {
 
 async function afficherProfil(c) {
   if (!profil) { c.innerHTML = '<h2>Mon compte</h2><p>Chargement…</p>'; return; }
-  const pct = profil.reponses ? Math.round(100 * profil.bonnes / profil.reponses) : 0;
+  const pct = profil.reponses ? Math.round(100 * profil.bonnes / profil.reponses) : 0, parent = estParent();
   c.innerHTML = `<h2>Salut ${esc(profil.pseudo)} !</h2>
     <div class="chiffres">
       <div><b>${profil.series_jouees}</b><span>séries jouées</span></div>
@@ -1825,14 +1933,18 @@ async function afficherProfil(c) {
     <div class="rappels" id="rappels"></div>
     <div><span class="label">Calculs</span><ul class="historique" id="profil-maths"><li>Chargement…</li></ul></div>
     <div><span class="label">Mes dernières séries de conjugaison</span><ul class="historique" id="historique"><li>Chargement…</li></ul></div>
-    <p class="stats">Ton code ami : <b class="code">${esc(profil.code_ami)}</b>. Donne-le à tes copains pour suivre vos progrès : <button type="button" class="lien" data-vue="amis">voir mes amis</button>.</p>
+    ${parent ? `<div class="profil-parent"><p>Compte parent : suivez vos enfants, réglez leur série de jours et donnez-leur des séries à faire.</p>
+        <button class="btn" type="button" data-vue="famille">Mes enfants</button></div>`
+      : `<div class="famille-bloc" id="mes-parents"></div>
+    <p class="stats">Ton code ami : <b class="code">${esc(profil.code_ami)}</b>. Donne-le à tes copains pour suivre vos progrès : <button type="button" class="lien" data-vue="amis">voir mes amis</button>.</p>`}
     <div class="panel-foot">
       <button class="btn ghost" type="button" id="btn-deconnexion">Me déconnecter</button>
       <button class="btn" type="button" id="btn-jouer">Jouer</button>
     </div>
     <div class="pied-compte">
       <button type="button" class="lien" data-vue="confidentialite">Confidentialité</button>
-      <button type="button" class="lien" data-vue="parent">Espace parent</button>
+      ${parent ? '<button type="button" class="lien" data-vue="parent">Ma série de jours</button>'
+        : serieJours && serieJours.a_parent ? '' : '<button type="button" class="lien" data-vue="parent">Espace parent (code)</button>'}
       <button type="button" class="lien danger" id="btn-supprimer">Supprimer mon compte</button>
     </div>
     <div class="confirmer" id="confirmer-suppression" hidden>
@@ -1851,6 +1963,7 @@ async function afficherProfil(c) {
   $('btn-jouer').onclick = () => { $('compte').hidden = true; if (matiere === 'conj') $('answer').focus(); };
   c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
   afficherRappels();
+  if (!parent) afficherMesParents();
   const { data } = await sb.from('series').select('temps, score, longueur, exceptions, joue_le').order('joue_le', { ascending: false }).limit(5);
   const h = $('historique'); if (!h) return;
   h.innerHTML = data && data.length
@@ -1870,7 +1983,7 @@ async function afficherMathsProfil() {
     const series = data.filter(s => s.exercice === exo);
     if (!series.length) continue;
     let record = null;
-    for (const s of series.filter(s => s.mode === 'serie')) {
+    for (const s of series.filter(s => s.mode === 'serie' && s.longueur === M_LONGUEUR)) {
       const r = { score: s.score, longueur: s.longueur, duree: s.duree_ms, exo, tables: s.tables, niveau: s.niveau };
       if (meilleur('serie', r, record)) record = r;
     }
@@ -1906,7 +2019,8 @@ function afficherConfidentialite(c) {
         <ul>
           <li>Ton <b>pseudo</b> et ton <b>e-mail</b>.</li>
           <li>Ton <b>mot de passe</b>, protégé : personne ne peut le lire.</li>
-          <li>Tes <b>résultats</b> : séries jouées, scores, temps, verbes et calculs ratés, ta série de jours, ainsi que tes amis et tes défis.</li>
+          <li>Tes <b>résultats</b> : séries jouées, scores, temps, réponses fausses (avec la bonne réponse), ta série de jours, ainsi que tes amis et tes défis.</li>
+          <li>Si tu es lié à un <b>compte parent</b> : ce lien, et les séries à faire qu'il te donne.</li>
           <li>Si tu actives les <b>rappels</b> : l'adresse technique qui permet d'envoyer une notification à ton appareil.</li>
         </ul>
         <p>C'est tout : pas de nom, pas d'âge, pas d'adresse, pas de publicité. En mode hors ligne, rien n'est envoyé.</p></section>
@@ -1914,6 +2028,8 @@ function afficherConfidentialite(c) {
         <ul>
           <li>Ton <b>e-mail</b> : personne d'autre que toi. Il sert seulement à te connecter.</li>
           <li>Ton <b>pseudo</b> et tes <b>scores</b> : seulement tes amis acceptés (et les joueurs d'un défi voient les scores de ce défi).</li>
+          <li>Tes <b>parents liés</b> (avec un code famille, ou s'ils ont créé ton compte) : tous tes résultats, avec tes erreurs, et le pseudo et le pourcentage de réussite de tes amis.</li>
+          <li>Les parents liés de tes amis : seulement ton pseudo et ton pourcentage de réussite.</li>
         </ul>
         <p>Rien n'est vendu ni donné à personne.</p></section>
       <section><h3>Où elles sont</h3>
@@ -1949,7 +2065,7 @@ async function rafraichirAmis() {
 }
 function majBoutonAmis() {
   const b = $('btn-amis');
-  b.hidden = !profil || amis === null;
+  b.hidden = !profil || amis === null || estParent(); // pas d'amis entre parents et enfants
   const demandes = (amis || []).filter(a => a.etat === 'recue').length, aRelever = aJouer(), n = demandes + aRelever;
   $('nb-demandes').hidden = !n;
   $('nb-demandes').textContent = n;
@@ -2000,6 +2116,7 @@ async function afficherAmis(c) {
       soi_meme: ['C\'est ton propre code ! Demande celui de ton copain.', false],
       introuvable: ['Aucun compte n\'a ce code. Vérifie les 6 caractères avec ton copain.', false],
       trop_essais: ['Trop de codes faux d\'affilée : réessaie dans une heure.', false],
+      parent: ['Ce code est celui d\'un compte parent : on ne peut être ami qu\'entre élèves.', false],
     };
     const [texte, ok] = textes[etat] || ['Ça n\'a pas marché, réessaie.', false];
     msgCompte(texte, ok);
@@ -2260,6 +2377,12 @@ async function afficherParent(c) {
     c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
     return;
   }
+  if (estParent()) { afficherMaSerieParent(c, s); return; }
+  if (s.a_parent) {
+    c.innerHTML = `<h2>Ma série de jours</h2><p class="stats">Ta série de jours est réglée par ton parent, depuis son compte parent.</p><div class="panel-foot">${retour}</div>`;
+    lierVues(c);
+    return;
+  }
   const premiere = !s.code_parent;
   const code = (id, libelle, aide = '') => `<label class="champ">${libelle}<input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="off">${aide}</label>`;
   c.innerHTML = `<h2>Espace parent</h2>
@@ -2303,6 +2426,545 @@ async function afficherParent(c) {
   h.innerHTML = data && data.length ? data.map(t => `<li><span>${new Date(t.fini_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
       <span>${t.objectif} jours · ${t.reussie ? `🏆 réussie${t.recompense ? ` · ${esc(t.recompense)}` : ''}` : `objectif de ${t.seuil} % pas atteint`}</span><b>${t.moyenne} %</b></li>`).join('')
     : '<li>Pas encore de série de jours terminée.</li>';
+}
+
+// ---------- Famille : comptes parent et enfant ----------
+// Un parent est lié à ses enfants (etape7-famille.sql) : il voit leur suivi, tout leur historique avec
+// les erreurs, leurs amis, règle leur série de jours et leur donne des séries à faire.
+// Créer le compte d'un enfant, changer son mot de passe ou le supprimer passe par la fonction
+// serveur « comptes » (supabase/functions/comptes).
+const estParent = () => !!profil && profil.type === 'parent';
+const VUES_AMIS = ['amis', 'defis'], VUES_FAMILLE = ['famille', 'enfant'];
+const NOMS_MATIERES = { conj: 'Conjugaison', tables: 'Tables ×', mental: 'Calcul mental', nombres: 'Nombres' };
+const PRONOMS_BASE = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
+let enfants = null, enfantChoisi = null, ongletEnfant = 'suivi', mesDevoirs = null, familleProposee = false;
+const dateHeure = d => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const dateJour = d => new Date(String(d).length === 10 ? d + 'T12:00' : d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+const aujourdhuiTexte = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+const pourcent = (b, n) => n ? Math.round(100 * b / n) + ' %' : '—';
+const lierVues = c => c.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => ouvrirCompte(b.dataset.vue));
+function msgDans(id, texte, ok = false) {
+  const m = $(id); if (!m) return;
+  m.textContent = texte; m.className = 'hint' + (ok ? ' msg-ok' : '');
+}
+function majBoutonFamille() { $('btn-famille').hidden = !estParent(); }
+
+// Appel de la fonction serveur « comptes » : rend toujours un objet, avec « erreur » si ça n'a pas marché
+async function appelComptes(corps) {
+  const { data, error } = await appel(sb.functions.invoke('comptes', { body: corps }));
+  if (!error) return data || {};
+  const rep = error.context;
+  if (rep && typeof rep.json === 'function') {
+    if (rep.status === 404) return { erreur: 'pas_active' };
+    try { const d = await rep.json(); if (d && d.erreur) return d; } catch (e) {}
+  }
+  return { erreur: /send a request|fetch|network|load failed/i.test(String(error.message)) ? 'injoignable' : 'inconnue', detail: error.message };
+}
+const ERREURS_COMPTES = {
+  pseudo_invalide: 'Le pseudo doit faire de 3 à 20 caractères : lettres sans accents, chiffres, - ou _.',
+  mdp_court: 'Le mot de passe doit faire au moins 8 caractères.',
+  pseudo_pris: 'Ce pseudo est déjà pris : choisissez-en un autre.',
+  trop_enfants: 'Vous avez déjà 10 enfants liés à votre compte.',
+  email_parent: 'Votre compte n\'a pas d\'adresse e-mail utilisable pour créer celui de votre enfant.',
+  pas_parent: 'Seul un compte parent peut faire cela.',
+  pas_ton_enfant: 'Ce compte n\'est pas lié au vôtre.',
+  pas_cree_par_toi: 'Ce compte a été lié avec un code famille : il appartient à votre enfant, qui peut le supprimer depuis son compte. Vous pouvez seulement le retirer de vos enfants.',
+  non_connecte: 'Reconnectez-vous, puis réessayez.',
+  pas_active: 'La fonction serveur « comptes » n\'est pas encore installée sur Supabase (voir MISE-EN-ROUTE.md, étape 7).',
+  injoignable: 'Impossible de joindre le serveur : vérifiez la connexion internet (ou que la fonction « comptes » est bien installée).',
+};
+const texteErreurComptes = r => ERREURS_COMPTES[r.erreur] || ('Ça n\'a pas marché' + (r.detail ? ' : ' + r.detail : '.'));
+
+async function rafraichirEnfants() {
+  if (!sb || !estParent()) { enfants = null; return null; }
+  const { data, error } = await appel(sb.rpc('mes_enfants'));
+  enfants = error ? null : data;
+  return enfants;
+}
+
+// ----- Espace parent : la liste des enfants, et l'ajout d'un enfant -----
+async function afficherFamille(c) {
+  if (!estParent()) { ouvrirCompte('profil'); return; }
+  c.innerHTML = `<h2>Mes enfants</h2>
+    <div class="liste-enfants" id="liste-enfants"><p class="stats">Chargement…</p></div>
+    <details class="ajout-enfant" id="ajout-enfant">
+      <summary>Ajouter un enfant</summary>
+      <div class="deux-choix">
+        <section>
+          <h3>Il n'a pas encore de compte</h3>
+          <p class="stats">Créez-le ici. Votre enfant se connectera avec son pseudo et ce mot de passe : il n'a pas besoin d'adresse e-mail.</p>
+          <form class="formulaire" id="f-enfant" novalidate>
+            <label class="champ">Son pseudo<input id="e-pseudo" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <small>De 3 à 20 caractères : lettres sans accents, chiffres, - ou _. C'est le seul nom que ses amis verront.</small></label>
+            <label class="champ">Son mot de passe<input id="e-mdp" type="password" autocomplete="new-password"><small>Au moins 8 caractères.</small></label>
+            <label class="champ">Encore une fois<input id="e-mdp2" type="password" autocomplete="new-password"></label>
+            <div class="panel-foot"><button class="btn" type="submit" id="btn-creer-enfant">Créer son compte</button></div>
+          </form>
+        </section>
+        <section>
+          <h3>Il a déjà un compte</h3>
+          <p class="stats">Obtenez un code famille : votre enfant le saisit dans <b>son compte → Mes parents</b>. Le code ne sert qu'une fois et reste valable 24 heures.</p>
+          <div id="code-famille"></div>
+          <div class="panel-foot"><button class="btn ghost" type="button" id="btn-code-famille">Obtenir un code famille</button></div>
+        </section>
+      </div>
+    </details>
+    <p class="hint" id="c-msg"></p>
+    <div class="panel-foot"><button type="button" class="lien" data-vue="profil">Mon compte</button></div>`;
+  lierVues(c);
+  $('f-enfant').onsubmit = async e => {
+    e.preventDefault();
+    const pseudo = valeur('e-pseudo'), mdp = $('e-mdp').value;
+    if (!PSEUDO_OK.test(pseudo)) return msgCompte(ERREURS_COMPTES.pseudo_invalide);
+    if (mdp.length < 8) return msgCompte(ERREURS_COMPTES.mdp_court);
+    if (mdp !== $('e-mdp2').value) return msgCompte('Les deux mots de passe ne sont pas pareils.');
+    $('btn-creer-enfant').disabled = true;
+    msgCompte('Création du compte…', true);
+    const r = await appelComptes({ action: 'creer_enfant', pseudo, mdp });
+    if ($('btn-creer-enfant')) $('btn-creer-enfant').disabled = false;
+    if (r.erreur) return msgCompte(texteErreurComptes(r));
+    afficherFamille(c);
+    msgCompte(`Le compte de ${r.pseudo} est créé ! Il se connecte avec le pseudo « ${r.pseudo} » et le mot de passe choisi.`, true);
+  };
+  $('btn-code-famille').onclick = async () => {
+    msgCompte('');
+    const { data, error } = await appel(sb.rpc('creer_code_famille'));
+    if (error) return msgCompte(messageErreur(error));
+    $('code-famille').innerHTML = `<div class="mon-code"><div><span class="label">Code famille</span><b class="code grand">${esc(data.code)}</b></div>
+      <small>Valable jusqu'au ${dateHeure(data.expire_le)}</small></div>`;
+    $('btn-code-famille').textContent = 'Obtenir un autre code';
+  };
+  const l = await rafraichirEnfants();
+  const z = $('liste-enfants'); if (!z) return;
+  if (!l) { z.innerHTML = '<p class="stats">Les comptes parent ne sont pas encore activés sur le serveur (étape 7 du fichier MISE-EN-ROUTE.md).</p>'; return; }
+  if (!l.length) { z.innerHTML = '<p class="stats">Aucun enfant lié pour l\'instant : ajoutez-en un ci-dessous.</p>'; $('ajout-enfant').open = true; return; }
+  z.innerHTML = l.map(carteEnfant).join('');
+  z.querySelectorAll('[data-enfant]').forEach(b => b.onclick = () => {
+    enfantChoisi = l.find(x => x.enfant === b.dataset.enfant); ongletEnfant = 'suivi'; ouvrirCompte('enfant');
+  });
+}
+
+function carteEnfant(e) {
+  const s = e.serie || {}, q = e.reponses + e.maths_questions, b = e.bonnes + e.maths_bonnes;
+  return `<button type="button" class="carte-enfant" data-enfant="${e.enfant}">
+    <span class="ce-tete"><b>${esc(e.pseudo)}</b><span class="sj-flamme ${s.jours ? 'allumee' : ''}">🔥 ${pluriel(s.jours || 0, 'jour')}<small> / ${s.objectif || 30}</small></span></span>
+    <span class="ce-infos">
+      <span>${s.valide_aujourdhui ? '<b class="ok">✓ journée validée</b>' : 'journée pas encore validée'}</span>
+      <span>moyenne de la série : <b>${s.moyenne == null ? '—' : s.moyenne + ' %'}</b> <small>(objectif ${s.seuil || 80} %)</small></span>
+      <span>${pluriel(e.series_jouees + e.maths_series, 'série')} · <b>${pourcent(b, q)}</b> de bonnes réponses</span>
+      <span>${ilYa(e.derniere)}</span>
+      ${e.devoirs_a_faire ? `<span class="ce-devoirs">📌 ${pluriel(e.devoirs_a_faire, 'série')} à faire</span>` : ''}
+    </span></button>`;
+}
+
+// ----- Fiche d'un enfant, en onglets -----
+const ONGLETS_ENFANT = [['suivi', 'Suivi'], ['historique', 'Historique'], ['series', 'Séries à faire'], ['amis', 'Amis'], ['reglages', 'Réglages']];
+function afficherEnfant(c) {
+  const e = enfantChoisi;
+  if (!e || !estParent()) { ouvrirCompte('famille'); return; }
+  c.innerHTML = `<div class="tete-enfant"><button type="button" class="lien" data-vue="famille">← Mes enfants</button><h2>${esc(e.pseudo)}</h2></div>
+    <div class="onglets onglets-enfant">${ONGLETS_ENFANT.map(([k, t]) => `<button type="button" data-onglet="${k}" class="${k === ongletEnfant ? 'actif' : ''}">${t}</button>`).join('')}</div>
+    <div class="vue-enfant" id="vue-enfant"><p class="stats">Chargement…</p></div>`;
+  lierVues(c);
+  c.querySelectorAll('[data-onglet]').forEach(b => b.onclick = () => { ongletEnfant = b.dataset.onglet; afficherEnfant(c); });
+  ({ suivi: ongletSuivi, historique: ongletHistorique, series: ongletSeries, amis: ongletAmisEnfant, reglages: ongletReglages })[ongletEnfant]($('vue-enfant'), e);
+}
+
+function blocSerieEnfant(s) {
+  if (!s) return '';
+  const segments = Array.from({ length: s.objectif }, (_, i) => `<span class="${i < s.jours ? 'fait' : ''}${(i + 1) % 10 === 0 && i + 1 < s.objectif ? ' palier' : ''}"></span>`).join('');
+  const t = s.terminee;
+  return `<div class="bloc-serie">
+    <div class="sj-tete"><span class="sj-flamme ${s.jours ? 'allumee' : ''}">🔥 <b>${pluriel(s.jours, 'jour')}</b><small> / ${s.objectif}</small></span>
+      <span class="sj-jokers">${s.jokers ? `${'🛡️'.repeat(s.jokers)} ${pluriel(s.jokers, 'joker')}` : ''}</span></div>
+    <div class="sj-barre" aria-hidden="true" style="grid-template-columns: repeat(${Math.min(s.objectif, 30)}, 1fr)">${segments}</div>
+    <p class="sj-etat">${s.valide_aujourdhui ? '<b class="ok">✓ Journée validée aujourd\'hui.</b>' : 'Pas encore de série de 10 questions aujourd\'hui.'}</p>
+    ${s.perdue ? `<p class="sj-alerte">Sa série de ${pluriel(s.perdue, 'jour')} s'est arrêtée : un jour a été manqué sans joker.</p>` : ''}
+    ${s.jokers_utilises ? `<p class="sj-alerte">🛡️ ${s.jokers_utilises > 1 ? `${s.jokers_utilises} jokers ont` : 'Un joker a'} sauvé sa série.</p>` : ''}
+    <div class="sj-infos"><span>Moyenne de la série : <b>${s.moyenne == null ? '—' : s.moyenne + ' %'}</b> <small>(objectif ${s.seuil} % · ${pluriel(s.nb_series, 'série')})</small></span>
+      ${s.recompense ? `<span>🎁 ${esc(s.recompense)}</span>` : '<small>Pas de récompense choisie (onglet Réglages)</small>'}</div>
+    ${t ? `<p class="stats">Dernière série de jours terminée le ${dateJour(t.le)} : ${t.objectif} jours, ${t.moyenne} % de moyenne, ${t.reussie ? '🏆 réussie' : `objectif de ${t.seuil} % pas atteint`}.</p>` : ''}
+  </div>`;
+}
+
+async function ongletSuivi(z, e) {
+  z.innerHTML = `${blocSerieEnfant(e.serie)}
+    <div class="chiffres">
+      <div><b>${pourcent(e.bonnes, e.reponses)}</b><span>en conjugaison · ${pluriel(e.series_jouees, 'série')}</span></div>
+      <div><b>${pourcent(e.maths_bonnes, e.maths_questions)}</b><span>en calcul · ${pluriel(e.maths_series, 'série')}</span></div>
+      <div><b>${e.record}</b><span>record d'affilée en conjugaison</span></div>
+    </div>
+    <div><span class="label">Dernières séries</span><ul class="histo" id="suivi-recent"><li class="stats">Chargement…</li></ul></div>
+    <div class="panel-foot"><button type="button" class="lien" id="btn-tout-histo">Tout l'historique, avec les erreurs</button></div>`;
+  $('btn-tout-histo').onclick = () => { ongletEnfant = 'historique'; ouvrirCompte('enfant'); };
+  const { data, error } = await appel(sb.rpc('historique', { p_joueur: e.enfant }));
+  const l = $('suivi-recent'); if (!l) return;
+  l.innerHTML = error ? `<li class="stats">${esc(messageErreur(error))}</li>`
+    : data.length ? data.slice(0, 5).map(ligneHistorique).join('') : '<li class="stats">Pas encore de série terminée.</li>';
+}
+
+async function ongletHistorique(z, e, avant = null) {
+  if (!avant) z.innerHTML = `<p class="stats">Toutes les séries, des plus récentes aux plus anciennes. Touchez une série pour voir ses erreurs.</p>
+    <ul class="histo" id="histo"></ul><p class="stats" id="histo-etat">Chargement…</p>
+    <div class="panel-foot"><button type="button" class="btn ghost" id="btn-histo-plus" hidden>Voir les séries plus anciennes</button></div>`;
+  const { data, error } = await appel(sb.rpc('historique', { p_joueur: e.enfant, p_avant: avant }));
+  const l = $('histo'), etat = $('histo-etat'), plus = $('btn-histo-plus'); if (!l) return;
+  if (error) { etat.textContent = messageErreur(error); return; }
+  l.insertAdjacentHTML('beforeend', data.map(ligneHistorique).join(''));
+  etat.textContent = !avant && !data.length ? 'Pas encore de série terminée.' : '';
+  plus.hidden = data.length < 30;
+  if (data.length) plus.onclick = () => { plus.hidden = true; etat.textContent = 'Chargement…'; ongletHistorique(z, e, data[data.length - 1].joue_le); };
+}
+
+function quoiHistorique(h) {
+  const d = h.detail || {};
+  if (h.matiere === 'conj') return (d.temps || []).map(t => TEMPS[t] ? TEMPS[t].nom : t).join(', ') + (d.exceptions ? ' · exceptions' : '');
+  const param = h.matiere === 'tables' ? (d.tables && d.tables.length ? nomTables(d.tables) : 'tables') : `niveau ${d.niveau}`;
+  return param + (d.mode === 'rebours' ? ` · ${dureeTexte(d.duree_choisie || 60)} chrono` : h.duree_ms ? ` · ${chronoTexte(h.duree_ms)}` : '');
+}
+function erreurHistorique(matiere, e) {
+  if (matiere !== 'conj') {
+    const lien = e.l || ' = ';
+    return `<li><span class="barre">${esc(e.q)}${esc(lien)}${esc(e.r ?? '')}</span>${e.b != null ? ` → <b>${esc(e.q)}${esc(lien)}${esc(e.b)}</b>` : ''}</li>`;
+  }
+  // Les séries anciennes ne gardaient que le verbe, la personne et le temps : on recalcule la bonne réponse
+  const v = VERBES.find(x => x.inf === e.v), T = TEMPS[e.t];
+  let bonne = e.b;
+  if (bonne == null && v && T) { try { bonne = forme(T.conjuguer(v)[e.p]); } catch (x) {} }
+  let sujet = e.s || PRONOMS_BASE[e.p] || '';
+  if (!e.s && e.p === 0 && bonne && commenceVoyelle(bonne)) sujet = 'j\'';
+  const avec = x => `${esc(sujet)}${sujet.endsWith('\'') ? '' : ' '}${esc(x)}`;
+  return `<li>${e.r != null ? `<span class="barre">${avec(e.r)}</span> → ` : ''}<b>${avec(bonne ?? '?')}</b> <small>(${esc(e.v)}${T ? ', ' + T.au : ''})</small></li>`;
+}
+function ligneHistorique(h) {
+  const pct = h.longueur ? Math.round(100 * h.score / h.longueur) : 0, err = h.erreurs || [];
+  const tete = `<span class="h-date">${dateHeure(h.joue_le)}</span>
+    <span class="h-quoi"><b>${NOMS_MATIERES[h.matiere] || esc(h.matiere)}</b> · ${esc(quoiHistorique(h))}</span>
+    <span class="h-score ${pct >= 80 ? 'bien' : pct < 50 ? 'faible' : ''}">${h.score}/${h.longueur} · ${pct} %</span>`;
+  return err.length
+    ? `<li><details><summary>${tete}<span class="h-nb">${pluriel(err.length, 'erreur')}</span></summary><ul class="erreurs">${err.map(x => erreurHistorique(h.matiere, x)).join('')}</ul></details></li>`
+    : `<li><div class="h-ligne">${tete}<span class="h-nb">aucune erreur</span></div></li>`;
+}
+
+async function ongletAmisEnfant(z, e) {
+  const { data, error } = await appel(sb.rpc('amis_enfant', { p_enfant: e.enfant }));
+  if (!z.isConnected) return;
+  if (error) { z.innerHTML = `<p class="stats">${esc(messageErreur(error))}</p>`; return; }
+  z.innerHTML = data.length
+    ? `<p class="stats">Les amis de ${esc(e.pseudo)} (ajoutés avec leur code ami et acceptés), et leur réussite en conjugaison et en calcul.</p>
+      <ul class="historique">${data.map(a => `<li><span><b>${esc(a.pseudo)}</b> · <small>${ilYa(a.derniere)}</small></span>
+        <span>${pluriel(a.series, 'série')} · <b>${pourcent(a.bonnes, a.questions)}</b> de réussite</span></li>`).join('')}</ul>`
+    : `<p class="stats">${esc(e.pseudo)} n'a pas encore d'ami dans Educatio.</p>`;
+}
+
+// Réglages de la série de jours, pour un enfant (ou pour le parent lui-même)
+function champsSerie(s) {
+  const objectifs = [...new Set([5, 7, 10, 14, 15, 20, 21, 30, 45, 60, 90, s.objectif])].sort((a, b) => a - b);
+  return `<label class="champ">Nombre de journées d'affilée<select id="p-objectif">${objectifs.map(v => `<option value="${v}" ${v === s.objectif ? 'selected' : ''}>${v} jours</option>`).join('')}</select>
+      <small>Au moins une série de 10 questions par jour. Un joker tous les 10 jours permet de manquer une journée.</small></label>
+    <label class="champ">Score moyen à obtenir<select id="p-seuil">${[50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100].map(v => `<option value="${v}" ${v === s.seuil ? 'selected' : ''}>${v} %</option>`).join('')}</select>
+      <small>Moyenne de toutes les séries jouées pendant la série de jours (plusieurs par jour possibles).</small></label>
+    <label class="champ">Récompense au bout de la série<input id="p-recompense" type="text" maxlength="120" value="${esc(s.recompense || '')}" placeholder="Ex. : une sortie au cinéma"></label>`;
+}
+const regler = uid => appel(sb.rpc('regler_serie_enfant', { p_enfant: uid, p_objectif: +$('p-objectif').value, p_seuil: +$('p-seuil').value, p_recompense: valeur('p-recompense') }));
+
+function ongletReglages(z, e) {
+  const s = e.serie || { objectif: 30, seuil: 80 };
+  z.innerHTML = `<section class="bloc-reglage"><h3>Série de jours</h3>
+      <p class="stats">${esc(e.pseudo)} voit l'objectif et la récompense pendant toute sa série, et sa moyenne après chaque série.</p>
+      <form class="formulaire" id="f-serie" novalidate>${champsSerie(s)}<p class="hint" id="msg-serie"></p>
+        <div class="panel-foot"><button class="btn" type="submit">Enregistrer</button></div></form></section>
+    <section class="bloc-reglage"><h3>Mot de passe oublié ?</h3>
+      <form class="formulaire" id="f-mdp-enfant" novalidate>
+        <label class="champ">Nouveau mot de passe pour ${esc(e.pseudo)}<input id="e-mdp" type="password" autocomplete="new-password"><small>Au moins 8 caractères.</small></label>
+        <label class="champ">Encore une fois<input id="e-mdp2" type="password" autocomplete="new-password"></label>
+        <p class="hint" id="msg-mdp"></p>
+        <div class="panel-foot"><button class="btn ghost" type="submit">Changer son mot de passe</button></div></form></section>
+    <section class="bloc-reglage"><h3>Le lien avec ce compte</h3>
+      <div class="ami-actions"><button type="button" class="lien danger" id="btn-delier">Retirer ${esc(e.pseudo)} de mes enfants</button>
+        <button type="button" class="lien danger" id="btn-suppr-enfant">Supprimer son compte</button></div>
+      <div class="confirmer" id="confirmer-enfant" hidden></div>
+      <p class="hint" id="msg-lien"></p></section>`;
+  $('f-serie').onsubmit = async ev => {
+    ev.preventDefault();
+    msgDans('msg-serie', 'Enregistrement…', true);
+    const { error } = await regler(e.enfant);
+    if (error) return msgDans('msg-serie', messageErreur(error));
+    const l = await rafraichirEnfants(), neuf = l && l.find(x => x.enfant === e.enfant);
+    if (neuf) enfantChoisi = neuf;
+    msgDans('msg-serie', 'Réglages enregistrés !', true);
+  };
+  $('f-mdp-enfant').onsubmit = async ev => {
+    ev.preventDefault();
+    const mdp = $('e-mdp').value;
+    if (mdp.length < 8) return msgDans('msg-mdp', ERREURS_COMPTES.mdp_court);
+    if (mdp !== $('e-mdp2').value) return msgDans('msg-mdp', 'Les deux mots de passe ne sont pas pareils.');
+    msgDans('msg-mdp', 'Enregistrement…', true);
+    const r = await appelComptes({ action: 'mdp_enfant', enfant: e.enfant, mdp });
+    if (r.erreur) return msgDans('msg-mdp', texteErreurComptes(r));
+    $('e-mdp').value = ''; $('e-mdp2').value = '';
+    msgDans('msg-mdp', `Mot de passe changé : ${e.pseudo} se connecte maintenant avec ce nouveau mot de passe.`, true);
+  };
+  const confirmer = (texte, bouton, action) => {
+    const b = $('confirmer-enfant'); b.hidden = false; msgDans('msg-lien', '');
+    b.innerHTML = `<p>${texte}</p><div class="panel-foot"><button class="btn ghost" type="button" id="btn-non">Annuler</button><button class="btn ko" type="button" id="btn-oui">${bouton}</button></div>`;
+    $('btn-non').onclick = () => { b.hidden = true; };
+    $('btn-oui').onclick = async () => { $('btn-oui').disabled = true; const ok = await action(); if (!ok && $('btn-oui')) $('btn-oui').disabled = false; };
+    $('btn-non').focus();
+  };
+  $('btn-delier').onclick = () => confirmer(`<b>Retirer ${esc(e.pseudo)} de vos enfants ?</b> Son compte et ses résultats restent, mais vous ne les verrez plus, et les séries à faire que vous lui avez données sont supprimées. Pour le lier à nouveau, il faudra un code famille.`,
+    'Oui, retirer', async () => {
+      const { error } = await appel(sb.rpc('delier_enfant', { p_enfant: e.enfant }));
+      if (error) { msgDans('msg-lien', messageErreur(error)); return false; }
+      enfantChoisi = null; ouvrirCompte('famille'); return true;
+    });
+  $('btn-suppr-enfant').onclick = () => confirmer(`<b>Supprimer le compte de ${esc(e.pseudo)} pour toujours ?</b> Tout est effacé tout de suite : pseudo, séries, amis, défis et série de jours. On ne pourra rien récupérer. (Seulement pour un compte que vous avez créé vous-même.)`,
+    'Oui, tout supprimer', async () => {
+      const r = await appelComptes({ action: 'supprimer_enfant', enfant: e.enfant });
+      if (r.erreur) { msgDans('msg-lien', texteErreurComptes(r)); return false; }
+      enfantChoisi = null; ouvrirCompte('famille'); return true;
+    });
+}
+
+// ----- Séries à faire -----
+function nomDevoir(d) {
+  const r = d.reglages || {};
+  if (d.matiere === 'conj') {
+    const g = r.groupes && r.groupes.length && r.groupes.length < 3 ? ` · ${r.groupes.map(x => ['', '1er', '2e', '3e'][x]).join(' et ')} groupe${r.groupes.length > 1 ? 's' : ''}` : '';
+    return (r.temps || []).map(t => TEMPS[t] ? TEMPS[t].nom : t).join(', ') + g + (r.exceptions ? ' · verbes à exceptions' : '');
+  }
+  if (d.matiere === 'tables') return r.tables && r.tables.length ? nomTables(r.tables) : 'tables';
+  const n = EXOS[d.matiere] && EXOS[d.matiere].niveaux[(r.niveau || 1) - 1];
+  return `niveau ${r.niveau || 1}${n ? ' : ' + n.nom : ''}`;
+}
+function texteDevoir(d) {
+  return `<b>${NOMS_MATIERES[d.matiere] || esc(d.matiere)} · ${pluriel(d.nb_questions, 'question')}</b>
+    <span>${esc(nomDevoir(d))}</span>
+    <small>${d.seuil} % de réussite à obtenir${d.quotidien ? ' · tous les jours' : ''}${d.echeance ? ` · ${d.quotidien ? 'jusqu\'au' : 'pour le'} ${dateJour(d.echeance)}` : ''}</small>
+    ${d.note ? `<span class="d-note">« ${esc(d.note)} »</span>` : ''}`;
+}
+function etatDevoir(d, avecDate = false) {
+  const quand = avecDate && d.dernier_essai ? ` · dernier essai ${dateHeure(d.dernier_essai)}` : '';
+  if (d.reussi) return `<span class="d-etat ok">✓ réussie${d.quotidien ? ' aujourd\'hui' : ''} (${d.meilleur} %)${quand}</span>`;
+  if (d.essais) return `<span class="d-etat">${pluriel(d.essais, 'essai')}${d.quotidien ? ' aujourd\'hui' : ''} · meilleur : ${d.meilleur} %${quand}</span>`;
+  const retard = !d.quotidien && d.echeance && d.echeance < aujourdhuiTexte();
+  return `<span class="d-etat ${retard ? 'retard' : ''}">${retard ? 'en retard' : d.quotidien ? 'pas encore faite aujourd\'hui' : 'pas encore faite'}${quand}</span>`;
+}
+
+async function ongletSeries(z, e) {
+  const seuils = [50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+  z.innerHTML = `<p class="stats">Les séries que vous donnez à ${esc(e.pseudo)} apparaissent sur son écran, dans « À faire ». Elles comptent aussi pour sa série de jours.</p>
+    <ul class="devoirs" id="devoirs-enfant"><li class="stats">Chargement…</li></ul>
+    <details class="ajout-enfant" id="nouveau-devoir"><summary>Nouvelle série à faire</summary>
+      <form class="formulaire large" id="f-devoir" novalidate>
+        <fieldset><legend>Matière</legend><div class="options">${Object.entries(NOMS_MATIERES).map(([k, t], i) =>
+          `<label class="opt"><input type="radio" name="d-matiere" value="${k}" ${i === 0 ? 'checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
+        <div class="d-param" id="d-param"></div>
+        <fieldset><legend>Nombre de questions</legend><div class="options">${[10, 15, 20, 30].map(n =>
+          `<label class="opt"><input type="radio" name="d-nb" value="${n}" ${n === 10 ? 'checked' : ''}> ${n}</label>`).join('')}</div></fieldset>
+        <label class="champ">Réussite à obtenir<select id="d-seuil">${seuils.map(v => `<option value="${v}" ${v === 80 ? 'selected' : ''}>${v} % de bonnes réponses</option>`).join('')}</select></label>
+        <fieldset><legend>Quand ?</legend><div class="options">
+          <label class="opt"><input type="radio" name="d-quand" id="d-une-fois" checked> Une fois</label>
+          <label class="opt"><input type="radio" name="d-quand" id="d-quotidien"> Tous les jours</label></div>
+          <label class="champ"><span id="d-lib-echeance">Pour le (facultatif)</span><input id="d-echeance" type="date" min="${aujourdhuiTexte()}"></label></fieldset>
+        <label class="champ">Un mot pour ${esc(e.pseudo)} (facultatif)<input id="d-note" type="text" maxlength="120" placeholder="Ex. : révise bien avant le contrôle de jeudi"></label>
+        <p class="hint" id="msg-devoir"></p>
+        <div class="panel-foot"><button class="btn" type="submit">Donner cette série</button></div>
+      </form></details>`;
+  const matiereChoisie = () => document.querySelector('[name="d-matiere"]:checked').value;
+  document.querySelectorAll('[name="d-matiere"]').forEach(r => r.onchange = () => {
+    paramDevoir(matiereChoisie());
+    document.querySelector(`[name="d-nb"][value="${matiereChoisie() === 'conj' ? 10 : 20}"]`).checked = true;
+  });
+  document.querySelectorAll('[name="d-quand"]').forEach(r => r.onchange = () => {
+    $('d-lib-echeance').textContent = $('d-quotidien').checked ? 'Jusqu\'au (facultatif)' : 'Pour le (facultatif)';
+  });
+  paramDevoir('conj');
+  $('f-devoir').onsubmit = async ev => {
+    ev.preventDefault();
+    const matiere = matiereChoisie();
+    let r;
+    if (matiere === 'conj') {
+      const temps = Object.keys(TEMPS).filter(k => TEMPS[k].disponible && $('d-t-' + k).checked);
+      const groupes = [1, 2, 3].filter(g => $('d-g' + g).checked), exceptions = $('d-exc').checked;
+      if (!temps.length) return msgDans('msg-devoir', 'Choisissez au moins un temps.');
+      if (!groupes.length) return msgDans('msg-devoir', 'Choisissez au moins un groupe de verbes.');
+      const vides = temps.filter(k => !VERBES.some(v => groupes.includes(v.g) && (!exceptions || TEMPS[k].exception(v))));
+      if (vides.length) return msgDans('msg-devoir', `Il n'y a aucun verbe à exception ${vides.map(k => TEMPS[k].au).join(' ni ')} dans ${groupes.length > 1 ? 'ces groupes' : 'ce groupe'}.`);
+      r = { temps, groupes, exceptions };
+    } else if (matiere === 'tables') {
+      const tables = [...$('d-tables').querySelectorAll('[aria-pressed="true"]')].map(b => +b.dataset.table);
+      if (!tables.length) return msgDans('msg-devoir', 'Choisissez au moins une table.');
+      r = { tables };
+    } else r = { niveau: +($('d-niveaux').querySelector('[aria-pressed="true"]') || { dataset: { niveau: 1 } }).dataset.niveau };
+    msgDans('msg-devoir', 'Enregistrement…', true);
+    const { error } = await appel(sb.rpc('creer_devoir', {
+      p_enfant: e.enfant, p_matiere: matiere, p_reglages: r, p_nb_questions: +document.querySelector('[name="d-nb"]:checked').value,
+      p_seuil: +$('d-seuil').value, p_quotidien: $('d-quotidien').checked, p_echeance: $('d-echeance').value || null, p_note: valeur('d-note'),
+    }));
+    if (error) return msgDans('msg-devoir', messageErreur(error));
+    $('nouveau-devoir').open = false; $('d-note').value = '';
+    msgDans('msg-devoir', '');
+    chargerDevoirsEnfant(e);
+  };
+  chargerDevoirsEnfant(e);
+}
+
+function paramDevoir(matiere) {
+  const z = $('d-param');
+  if (matiere === 'conj') {
+    z.innerHTML = `<fieldset><legend>Temps</legend><div class="options">${Object.entries(TEMPS).filter(([, t]) => t.disponible).map(([k, t]) =>
+        `<label class="opt"><input type="checkbox" id="d-t-${k}" ${k === 'present' ? 'checked' : ''}> ${t.nom}</label>`).join('')}</div></fieldset>
+      <fieldset><legend>Verbes</legend><div class="options">${[1, 2, 3].map(g =>
+        `<label class="opt"><input type="checkbox" id="d-g${g}" checked> ${['', '1er groupe', '2e groupe', '3e groupe'][g]}</label>`).join('')}</div>
+        <label class="case"><input type="checkbox" id="d-exc"> <span>Seulement les verbes à exceptions <small>(manger, appeler, aller, être…)</small></span></label></fieldset>`;
+  } else if (matiere === 'tables') {
+    z.innerHTML = `<fieldset><legend>Tables</legend><div class="choix-tables" id="d-tables">${TABLES_DISPO.map((t, i) =>
+      `<button type="button" class="p${i % 6}" data-table="${t}" aria-pressed="${t <= 9}" aria-label="Table de ${t}">${t}</button>`).join('')}</div></fieldset>`;
+    z.querySelectorAll('[data-table]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  } else {
+    const niv = EXOS[matiere].niveaux;
+    z.innerHTML = `<fieldset><legend>Niveau</legend><div class="choix-tables" id="d-niveaux">${niv.map((n, i) =>
+      `<button type="button" class="p${i % 6}" data-niveau="${i + 1}" aria-pressed="${i === 0}" aria-label="Niveau ${i + 1} : ${esc(n.nom)}">${i + 1}</button>`).join('')}</div>
+      <p class="niveau-desc" id="d-niveau-desc"></p></fieldset>`;
+    const decrire = i => { $('d-niveau-desc').innerHTML = `<b>Niveau ${i} : ${esc(niv[i - 1].nom)}</b><br><small>Exemple : ${esc(niv[i - 1].ex)}</small>`; };
+    z.querySelectorAll('[data-niveau]').forEach(b => b.onclick = () => {
+      z.querySelectorAll('[data-niveau]').forEach(x => x.setAttribute('aria-pressed', x === b)); decrire(+b.dataset.niveau);
+    });
+    decrire(1);
+  }
+}
+
+async function chargerDevoirsEnfant(e) {
+  const { data, error } = await appel(sb.rpc('devoirs_enfant', { p_enfant: e.enfant }));
+  const l = $('devoirs-enfant'); if (!l) return;
+  if (error) { l.innerHTML = `<li class="stats">${esc(messageErreur(error))}</li>`; return; }
+  if (!data.length) { l.innerHTML = '<li class="stats">Aucune série à faire pour l\'instant.</li>'; $('nouveau-devoir').open = true; return; }
+  l.innerHTML = data.map(d => `<li class="devoir ${d.reussi ? 'fait' : ''}"><div class="d-texte">${texteDevoir(d)}</div>
+    <div class="d-bas">${etatDevoir(d, true)}<button type="button" class="lien danger" data-suppr="${d.id}">Supprimer</button></div></li>`).join('');
+  l.querySelectorAll('[data-suppr]').forEach(b => b.onclick = async () => {
+    if (b.dataset.sur !== '1') { b.dataset.sur = '1'; b.textContent = 'Vraiment supprimer ?'; return; }
+    b.disabled = true;
+    const { error: err } = await appel(sb.rpc('supprimer_devoir', { p_devoir: +b.dataset.suppr }));
+    if (err) { b.disabled = false; b.textContent = messageErreur(err); return; }
+    chargerDevoirsEnfant(e);
+  });
+}
+
+// ----- Côté enfant : la carte « À faire » de l'écran d'accueil -----
+async function rafraichirDevoirs() {
+  if (!sb || !session || modeHorsLigne || !profil || estParent()) { mesDevoirs = null; rendreDevoirs(); return; }
+  const { data, error } = await appel(sb.rpc('mes_devoirs'));
+  mesDevoirs = error ? null : data;
+  rendreDevoirs();
+}
+function rendreDevoirs() {
+  const z = $('a-faire'), tous = mesDevoirs || [], reste = tous.filter(d => !d.reussi), faits = tous.length - reste.length;
+  z.hidden = !tous.length || document.body.classList.contains('porte-fermee');
+  if (z.hidden) return;
+  z.innerHTML = `<div class="af-tete"><h2>📌 À faire</h2><span class="stats">${reste.length ? `${pluriel(reste.length, 'série')} à réussir` : 'Tout est réussi, bravo !'}${faits ? ` · ✓ ${faits} réussie${faits > 1 ? 's' : ''}` : ''}</span></div>
+    ${reste.length ? `<ul class="devoirs">${reste.map(d => `<li class="devoir"><div class="d-texte">${texteDevoir(d)}<small>Donnée par ${esc(d.parent)}</small></div>
+      <div class="d-bas">${etatDevoir(d)}<button type="button" class="btn" data-devoir="${d.id}">Commencer</button></div></li>`).join('')}</ul>` : ''}`;
+  z.querySelectorAll('[data-devoir]').forEach(b => b.onclick = () => lancerDevoir(reste.find(d => String(d.id) === b.dataset.devoir)));
+}
+
+// Lance une série à faire : mêmes écrans que d'habitude, avec les réglages choisis par le parent
+function lancerDevoir(d) {
+  if (!d) return;
+  $('compte').hidden = true; $('reglages').hidden = true;
+  const r = d.reglages || {};
+  if (d.matiere === 'conj') {
+    changerMatiere('conj');
+    const garde = reglages, temps = (r.temps || []).filter(t => TEMPS[t]);
+    reglages = { ...garde, temps: temps.length ? temps : ['present'], groupes: r.groupes && r.groupes.length ? r.groupes : [1, 2, 3], exceptions: !!r.exceptions };
+    const items = [];
+    try { for (let i = 0; i < d.nb_questions; i++) { const it = tirerItem(); dernierVerbe = it.verbe.inf; items.push(it); } }
+    finally { reglages = garde; }
+    nouvelleSerie(items, null, d);
+  } else {
+    changerMatiere(d.matiere);
+    lancerCalculs({ exo: d.matiere, tables: r.tables && r.tables.length ? r.tables : [2, 3, 4, 5, 6, 7, 8, 9], niveau: r.niveau || 1,
+      mode: 'serie', duree: 60, longueur: d.nb_questions, devoir: d });
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Fin d'une série à faire : réussie ou non. Sans réseau, le résultat attend dans le téléphone.
+async function finirDevoir(d, score, longueur, erreurs, zoneId) {
+  const donnees = { p_devoir: d.id, p_score: score, p_longueur: longueur, p_erreurs: erreurs };
+  const { data, error } = await appel(sb.rpc('terminer_devoir', donnees));
+  const zone = $(zoneId);
+  if (error) {
+    if (/fetch|network|load failed/i.test(String(error.message))) {
+      ecrireAttente([...lireAttente(), { uid: session.user.id, rpc: 'terminer_devoir', donnees }]);
+      if (zone) zone.textContent = 'Pas de connexion : la série à faire sera enregistrée dès que possible.';
+    } else if (zone) zone.textContent = 'La série à faire n\'a pas pu être enregistrée. ' + messageErreur(error);
+    return;
+  }
+  if (zone) {
+    zone.classList.toggle('reussie', !!data.reussi);
+    zone.innerHTML = data.reussi ? `📌 Série à faire réussie ✅ <small>(${data.pct} % ≥ ${data.seuil} %)</small>`
+      : `📌 Série à faire : ${data.pct} %, il faut ${data.seuil} %. Pas encore… <button type="button" class="lien" id="btn-rejouer-devoir">Réessayer</button>`;
+    if (!data.reussi) $('btn-rejouer-devoir').onclick = () => lancerDevoir(d);
+  }
+  if (data.reussi) confettis(200);
+  rafraichirDevoirs();
+}
+
+// ----- Côté enfant : ses parents liés, et le code famille -----
+async function afficherMesParents() {
+  const z = $('mes-parents'); if (!z) return;
+  const { data, error } = await appel(sb.rpc('mes_parents'));
+  if (!$('mes-parents')) return;
+  if (error) { z.hidden = true; return; } // étape 7 pas encore installée
+  const noms = data.map(p => `<b>${esc(p.pseudo)}</b>`).join(', ');
+  z.innerHTML = `<span class="label">Mes parents</span>
+    <p class="stats">${data.length ? `${noms} ${data.length > 1 ? 'suivent tes résultats et peuvent' : 'suit tes résultats et peut'} te donner des séries à faire.`
+      : 'Avec un compte parent, ton parent peut suivre tes progrès et te donner des séries à faire. Demande-lui un code famille.'}</p>
+    <form class="ajout-ami" id="f-famille" novalidate>
+      <label class="champ">${data.length ? 'Ajouter un autre parent : son code famille' : 'Code famille donné par ton parent'}<input id="c-code-famille" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. : K7P3QX"></label>
+      <button class="btn ghost" type="submit">Valider</button>
+    </form>
+    <p class="hint" id="msg-famille"></p>`;
+  $('c-code-famille').oninput = ev => { ev.target.value = ev.target.value.toUpperCase().replace(/\s/g, ''); };
+  $('f-famille').onsubmit = async ev => {
+    ev.preventDefault();
+    const code = valeur('c-code-famille').toUpperCase();
+    if (!CODE_OK.test(code)) return msgDans('msg-famille', 'Un code famille fait 6 caractères (lettres et chiffres, jamais de O, de 0, de I ni de 1).');
+    msgDans('msg-famille', 'Vérification…', true);
+    const { data: r, error: err } = await appel(sb.rpc('utiliser_code_famille', { p_code: code }));
+    if (err) return msgDans('msg-famille', messageErreur(err));
+    const [etat, pseudo] = String(r).split(':');
+    const textes = {
+      ok: [`C'est fait : ${pseudo} est maintenant lié à ton compte.`, true],
+      deja: [`Tu es déjà lié à ${pseudo}.`, true],
+      introuvable: ['Ce code n\'existe pas ou n\'est plus valable (il dure 24 heures). Demande un nouveau code.', false],
+      trop_essais: ['Trop de codes faux : réessaie dans une heure.', false],
+      trop_parents: ['Tu as déjà 4 parents liés.', false],
+      trop_enfants: ['Ce parent a déjà 10 enfants liés.', false],
+      parent: ['Un compte parent ne peut pas être lié à un autre parent.', false],
+    };
+    const [texte, ok] = textes[etat] || ['Ça n\'a pas marché, réessaie.', false];
+    if (etat === 'ok') { await afficherMesParents(); rafraichirSerieJours(); rafraichirDevoirs(); }
+    msgDans('msg-famille', texte, ok);
+  };
+}
+
+// Le parent joue aussi : il règle sa propre série de jours, sans code
+function afficherMaSerieParent(c, s) {
+  c.innerHTML = `<h2>Ma série de jours</h2>
+    <p class="stats">Vous jouez aussi : choisissez votre propre objectif. (La série de vos enfants se règle dans <b>Mes enfants</b>.)</p>
+    <form class="formulaire" id="f-serie" novalidate>${champsSerie(s)}<p class="hint" id="c-msg"></p>
+      <div class="panel-foot"><button type="button" class="lien" data-vue="profil">Retour</button><button class="btn" type="submit">Enregistrer</button></div></form>`;
+  lierVues(c);
+  $('f-serie').onsubmit = async e => {
+    e.preventDefault();
+    msgCompte('Enregistrement…', true);
+    const { error } = await regler(profil.id);
+    if (error) return msgCompte(messageErreur(error));
+    await rafraichirSerieJours();
+    msgCompte('Réglages enregistrés !', true);
+  };
 }
 
 // ---------- Rappels (notifications) ----------
@@ -2409,15 +3071,19 @@ function initCompte() {
     if (!$('compte').hidden && ['amis', 'defis'].includes(vueCompte)) { $('compte').hidden = true; return; }
     ouvrirCompte(aJouer() ? 'defis' : 'amis');
   };
-  // Quand on revient sur l'appli, on regarde s'il y a de nouvelles demandes
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && session) { rafraichirAmis(); rafraichirSerieJours(); } });
+  $('btn-famille').onclick = () => {
+    if (!$('compte').hidden && VUES_FAMILLE.includes(vueCompte)) { $('compte').hidden = true; return; }
+    ouvrirCompte('famille');
+  };
+  // Quand on revient sur l'appli, on regarde s'il y a de nouvelles demandes (et de nouvelles séries à faire)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && session) { rafraichirAmis(); rafraichirSerieJours(); rafraichirDevoirs(); } });
   majBoutonCompte();
   if (!sb) return;
   // En attendant de savoir si un compte est déjà connecté, on ne montre pas le jeu
   document.body.classList.add('porte-fermee');
   $('jeu').hidden = true;
   $('btn-compte').onclick = () => {
-    if (!$('compte').hidden && !['amis', 'defis'].includes(vueCompte)) { $('compte').hidden = true; return; }
+    if (!$('compte').hidden && ![...VUES_AMIS, ...VUES_FAMILLE].includes(vueCompte)) { $('compte').hidden = true; return; }
     ouvrirCompte(profil ? 'profil' : 'connexion');
   };
   sb.auth.onAuthStateChange((evenement, s) => {
@@ -2685,11 +3351,15 @@ function tirerCalcul() {
 
 function lancerCalculs(c, imposes = null) {
   if (c.exo === 'tables' && !c.tables.length) { $('m-hint').textContent = 'Choisis au moins une table.'; return; }
-  const m = mStats();
-  if (c.exo === 'tables') m.tables = c.tables; else m.niveaux[c.exo] = c.niveau;
-  m.mode = c.mode; m.duree = c.duree; ecrireStats();
+  arreterCalculs();
+  // Une série à faire ne change pas les choix habituels de l'écran de départ
+  if (!c.devoir) {
+    const m = mStats();
+    if (c.exo === 'tables') m.tables = c.tables; else m.niveaux[c.exo] = c.niveau;
+    m.mode = c.mode; m.duree = c.duree; ecrireStats();
+  }
   calc = { ...c, imposes, n: 0, score: 0, erreurs: [], temps: [], debut: performance.now(), penalites: 0, pause: false, dernier: null, fini: false };
-  calc.longueur = imposes ? imposes.length : c.mode === 'serie' ? M_LONGUEUR : 0;
+  calc.longueur = imposes ? imposes.length : c.mode === 'serie' ? (c.devoir ? c.longueur : M_LONGUEUR) : 0;
   $('m-pave').querySelector('.virgule').classList.toggle('cachee', !avecVirgule(calc));
   $('m-depart').hidden = true; $('m-fin').hidden = true; $('m-jeu').hidden = false;
   calculSuivant();
@@ -2779,7 +3449,7 @@ function finCalculs() {
   const res = { score: c.score, longueur: c.n, duree, le: Date.now() };
   // Les séries « Refaire mes erreurs » ne comptent pas pour les records
   const cle = cleRecord(c), ancien = m.records[cle];
-  const record = !c.imposes && !modeHorsLigne && c.score > 0 && meilleur(c.mode, res, ancien);
+  const record = !c.imposes && !c.devoir && !modeHorsLigne && c.score > 0 && meilleur(c.mode, res, ancien);
   if (record) m.records[cle] = res;
   ecrireStats();
 
@@ -2787,17 +3457,18 @@ function finCalculs() {
   const moyenne = c.temps.length ? c.temps.reduce((s, t) => s + t.ms, 0) / c.temps.length : 0;
   const titre = c.n === 0 ? 'Pas de calcul cette fois !'
     : c.erreurs.length === 0 ? 'Aucune erreur, bravo !' : c.score >= c.n * 0.8 ? 'Très bien !' : 'Continue, ça va venir !';
-  const suivant = c.exo !== 'tables' && c.niveau < EXOS[c.exo].niveaux.length && c.n >= 10 && c.score >= c.n * 0.9 && !c.imposes;
+  const suivant = c.exo !== 'tables' && c.niveau < EXOS[c.exo].niveaux.length && c.n >= 10 && c.score >= c.n * 0.9 && !c.imposes && !c.devoir;
   const fin = $('m-fin');
   fin.innerHTML = `<h2>${titre}</h2>
     ${record ? `<p><span class="badge">${ancien ? 'Nouveau record !' : 'Premier record !'}</span></p>` : ''}
     <div class="score-big">${c.mode === 'serie' ? chronoTexte(duree) : `${c.score}<small> bonne${c.score > 1 ? 's' : ''} réponse${c.score > 1 ? 's' : ''} en ${dureeTexte(c.duree)}</small>`}</div>
     <p class="stats">${c.score} bonne${c.score > 1 ? 's' : ''} réponse${c.score > 1 ? 's' : ''} sur ${c.n} · ${nomParam(c)}${c.n ? ` · ${secondes(moyenne)} par calcul en moyenne` : ''}${c.mode === 'serie' && c.erreurs.length ? ` · dont ${c.erreurs.length * 5} s de pénalité` : ''}</p>
-    ${!record && ancien && !c.imposes ? `<p class="stats">Ton record : ${texteRecord(c.mode, ancien)}.</p>` : ''}
+    ${!record && ancien && !c.imposes && !c.devoir ? `<p class="stats">Ton record : ${texteRecord(c.mode, ancien)}.</p>` : ''}
     ${c.erreurs.length ? `<div><span class="label">Tes erreurs</span><ul class="erreurs">${c.erreurs.map(e =>
       `<li><span class="barre">${esc(e.texte)}${e.lien || ' = '}${esc(e.donnee)}</span> → <b>${esc(e.texte)}${e.lien || ' = '}${esc(e.rep)}</b></li>`).join('')}</ul></div>` : ''}
     ${lents.length ? `<div><span class="label">Les questions qui t'ont pris le plus de temps</span><div class="lents">${lents.map(t => `<span>${esc(t.texte)}${t.lien || ' = '}${esc(t.rep)} · ${secondes(t.ms)}</span>`).join('')}</div></div>` : ''}
     ${suivant ? `<p class="fin-defi">Bravo, tu maîtrises le niveau ${c.niveau} ! Essaie le niveau ${c.niveau + 1}.</p>` : ''}
+    ${c.devoir ? '<p class="fin-defi" id="m-fin-devoir">Enregistrement de la série à faire…</p>' : ''}
     <p class="stats" id="m-fin-compte"></p>
     <div class="panel-foot">
       <button class="btn ghost" id="m-changer" type="button">${c.exo === 'tables' ? 'Changer les tables' : 'Changer de niveau'}</button>
@@ -2807,17 +3478,20 @@ function finCalculs() {
     </div>`;
   $('m-jeu').hidden = true; fin.hidden = false;
   $('m-changer').onclick = departCalculs;
-  $('m-encore').onclick = () => lancerCalculs(c);
-  if (c.erreurs.length) $('m-erreurs').onclick = () => lancerCalculs({ ...c, mode: 'serie' }, c.erreurs.map(({ donnee, debut, ...q }) => q));
+  $('m-encore').onclick = () => c.devoir ? lancerDevoir(c.devoir) : lancerCalculs(c);
+  if (c.erreurs.length) $('m-erreurs').onclick = () => lancerCalculs({ ...c, mode: 'serie', devoir: null }, c.erreurs.map(({ donnee, debut, ...q }) => q));
   if (suivant) $('m-suivant').onclick = () => lancerCalculs({ ...c, niveau: c.niveau + 1 });
   $('m-encore').focus();
   if (record || (c.n >= 10 && !c.erreurs.length)) confettis(160);
   if (c.n === 0 || c.imposes) return;
+  // Les erreurs gardent aussi la bonne réponse (visibles par les parents liés)
+  const erreurs = c.erreurs.map(e => ({ q: e.texte, r: e.donnee, b: e.rep, ...(e.lien ? { l: e.lien } : {}) }));
+  if (c.devoir && !modeHorsLigne && session) finirDevoir(c.devoir, c.score, c.n, erreurs, 'm-fin-devoir');
   enregistrerSerieEnLigne({
     p_exercice: c.exo, p_niveau: c.exo !== 'tables' ? c.niveau : null, p_tables: c.exo === 'tables' ? c.tables : [],
     p_mode: c.mode, p_duree_choisie: c.mode === 'rebours' ? c.duree : null,
     p_score: c.score, p_longueur: c.n, p_duree_ms: duree,
-    p_erreurs: c.erreurs.map(e => ({ q: e.texte, r: e.donnee })),
+    p_erreurs: erreurs,
   }, 'enregistrer_maths').then(etat => {
     const zone = $('m-fin-compte'); if (!zone) return;
     if (etat === 'hors-ligne') zone.textContent = 'Mode hors ligne : ce résultat n\'est pas enregistré.';

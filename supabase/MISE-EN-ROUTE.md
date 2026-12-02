@@ -54,3 +54,32 @@ Claude les met dans `supabase.json`, lance `python build.py` et pousse sur GitHu
 4. *SQL Editor* → coller tout `etape6b-rappels-cron.sql` → *Run*.
 5. Sur l'iPhone : appli installée sur l'écran d'accueil (iOS 16.4 ou plus), *Mon compte* →
    **Activer les rappels**, puis **M'envoyer un essai** pour vérifier.
+
+## Comptes parent et enfant, séries à faire (étape 7)
+
+**1. La base** (obligatoire, 1 minute)
+- *SQL Editor* → *New query* → coller tout `etape7-famille.sql` → *Run*.
+  Le fichier peut être relancé sans risque. Tous les comptes existants deviennent des comptes **élève**.
+
+**2. La fonction serveur `comptes`** (pour que le parent crée lui-même le compte de son enfant,
+change son mot de passe ou le supprime)
+- *Edge Functions* → *Deploy a new function* → *Via Editor* : nom **`comptes`**, coller tout
+  `supabase/functions/comptes/index.ts`, puis *Deploy*.
+- Dans les réglages de la fonction, **désactiver « Verify JWT »** : la fonction vérifie elle-même
+  que l'appel vient d'un compte parent connecté, et n'agit que sur ses propres enfants.
+- Aucun secret à ajouter : Supabase fournit lui-même à la fonction ce dont elle a besoin.
+- Sans cette fonction, tout le reste marche : le parent lie ses enfants avec un **code famille**.
+
+**3. Lier le compte de votre fils (déjà existant)**
+1. Dans l'appli, se déconnecter, puis *Créer un compte* → **Un parent**. Il faut une autre adresse
+   e-mail que celle du compte de votre fils (avec Gmail : `prenom+parent@gmail.com` arrive dans la même boîte).
+2. Une fois connecté en parent : **Mes enfants** → *Ajouter un enfant* → **Obtenir un code famille**.
+3. Sur le compte de votre fils : *Mon compte* → **Mes parents** → saisir le code (valable 24 h, une seule fois).
+
+**Ce que voit le parent** : pour chaque enfant, sa série de jours, ses pourcentages, tout l'historique
+des séries avec les erreurs (pour les séries jouées avant l'étape 7, seule la bonne réponse est connue),
+ses amis et leur pourcentage de réussite. Il règle sa série de jours (onglet *Réglages*, plus de code parent)
+et lui donne des **séries à faire** : matière, réglages, nombre de questions, pourcentage à obtenir,
+une fois ou tous les jours, avec une date et un mot facultatifs. L'enfant les voit dans la carte
+**📌 À faire** ; chaque série à faire compte aussi pour sa série de jours.
+Un compte enfant créé par le parent se connecte avec son **pseudo** et son mot de passe (il n'a pas d'e-mail à lui).
